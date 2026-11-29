@@ -13,10 +13,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
       ▼            │              ▼
   Store · WS · webhooks     Store · REST ·
    when `require_signatures`) → timestamp within the clock-skew window → replay cache → schema validation.
-   Every rejection has its own counter; signature geometry: *polar* (range/azimuth/elevation),
-   *angular* (azimuth/elevation only — EO/IR, acoustic and RF direction finders) or *geodetic*
-3. **Conversion (`fusion/measurement.py`).**
-   * Polar: sensor ENU position + `polar_to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
+   Every rejection has its own counter; signature geometry: *polar* (range/azimuth/elevation),to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
      (grows with range, anisotropic); keeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevation]` in radians, `R = diag(σ_az², σ_el²)`, plus sensor position.
