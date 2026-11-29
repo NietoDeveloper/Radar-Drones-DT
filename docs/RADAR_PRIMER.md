@@ -13,8 +13,7 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 
 ## 4. Requirements and where each is addressed
 
-| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirmation, speed plausibility, micro-Doppler class, birr coherence + software | `classification/` (synthetic-trained; retrain on real data) |
-| Multi-sensor fusion | Software | One ENU+covariance interface for radar, RF, Remote ID, EO/IR fixes; bearing-only EO/IR / acoustic / DF refine tracks natively |
+| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirmation, speed plausibility, micro-Doppler class, birr e tracks natively |
 | Open interfaces (SAPIENT etc.) | Software | JSON ingest + adapter pattern (SENSOR_INTEGRATION.md) |
 | Simulation / synthetic data before hardware | Software | `sim/` scenarios, micro-Doppler synthesis |
 | Low-SWaP / low-cost nodes | Hardware | SDR + edge nodes feed the same ingest |
