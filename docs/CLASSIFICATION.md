@@ -19,6 +19,3 @@ pe (`complex64` slow-time samples + PRF) and extend `make_dataset` or
 3. Retrain; evaluate on held-out *sites/days*, not only held-out samples.
 4. Optional: replace the model with a CNN 
 5. Keep per-band models: the packaged one assumes X band (λ = 3 cm).
-
-## 6.1 Limits to respect
-Hz-based, so training should cover the PRFs you will use (10 240 and 16 384 Hz are covered).
