@@ -13,9 +13,7 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 
 ## 4. Requirements and where each is addressed
 
-| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measured ~1 ms per scan on the perimeter scenario, ~112 ms for 500 targets) |
-| Pd ≥ 90 % | Hardware Pd + tracker continuity | Coasting/re-acquisition; simulator scores track-level detection ≥ 99 % |
-| Low false alarms | Both | M-of-N confirmation, speed plausibility, micro-Doppler class, bird suppression |
+| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirmation, speed plausibility, micro-Doppler class, bird suppression |
 | Tens–hundreds of tracks | Software | 500 targets @ 112 ms/scan |
 | Visualisation latency < 500 ms | Software | ~250 ms ingest→tracked, 200 ms snapshots |
 | Distinguish drones from birds | Radar coherence + software | `classification/` (synthetic-trained; retrain on real data) |
