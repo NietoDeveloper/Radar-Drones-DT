@@ -10,8 +10,7 @@
 ## 5. Storage, retention, backups
 
 | Symptom | Check |
-|---|---|ntion / `north_offset_deg`, sensor coordinates, elevation sign |
-| Tracks appear but never confirm | Speed > `max_confirm_speed_mps`; too few hits in `confirm_window_s`; check timestamps |
+|---|---|ntion / `north_offset_ps |
 | Everything is ~seconds late | A sensor clock is ahead; compare `t` with server time |
 | `serve` exits with code 2 | Non-loopback host without an API key |
 | WebSocket closes with 4401 | Wrong/missing API key |
