@@ -15,9 +15,6 @@
     tls_config: { ca_file: /etc/prometheus/radar-ca.pem }
     authorization: { type: Bearer, creden
 
-Useful alert rules: `increase(sdt_detections_rejected_total{reason=~"bad_signature|replay"}[5m]) > 0`,
-`sdt_sensor_last_seen_age_seconds > 30`, `sdt_ingest_latency_ms{quantile="0.99"} > 400`.
-
 ### 3.2 Structured logs
 
 `[logging] format = "json"` emits one JSON object per line with `request_id` (the `X-Request-ID` of the
