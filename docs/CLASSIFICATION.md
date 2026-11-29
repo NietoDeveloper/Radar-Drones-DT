@@ -15,9 +15,7 @@ phase-modulate the return around it:
 Standardised features + squared terms → multinomial logistic regression (numpy at inference, s
 Retrain: `sdt-radar train-classifier` (deterministic seed; writes the packaged file).
 
-**Per-track evidence.** Each dwell yields class probabilities `p`. The track keeps
-`logp ← 0.92·logp + log p` (forgetting 0.92) and reports the posterior; it is labelled only when the
-maximum reaches `decision_threshold` (0.7), otherwise `unknown`. A few dwells turn a ~91 % per-dwell
+**Per-track evidence.** Each dwell% per-dwell
 classifier into a near-certain track-level label (tested: 6 dwells at 10 dB SNR → bird with > 0.9).
 
 ## 4. Measured performance (synthetic, held-out seeds)
