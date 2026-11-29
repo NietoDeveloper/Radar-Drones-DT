@@ -16,8 +16,6 @@ and exposed as the moment-matched fusion.
 likelihood → **combine**. A single process-noise setting forces a trade-off (tight gates lose turning
 targets, loose ones add noise); the IMM gets both.
 imes as
-  often, and `dt = 0` means no transition (tested).
-* One vectorised implementation serves association (all N tracks) and update (N = 1).
 * `imm_enabled = false` falls back to a single model (σ = `sigma_accel_*`).
 
 ### 3.2 Measurements (`tracking/meas.py`)
