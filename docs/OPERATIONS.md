@@ -13,11 +13,7 @@
 ### 3.3 Webhooks
 
 ```toml
-timestamps. Delivery is asynchronous, retried with back-off, bounded (drops counted in `sdt_webhook_total`).
-
-## 4. Tuning guide
-| Alert noise from birds | Class not yet decided | Send micro-Doppler dwells; lower `classifier.decision_threshold`; `alerts.suppress_class_above` |
-
+timestamps. Delivery is asynchronous, re
 Always tune by **replaying a recording**: `sdt-radar replay raw.jsonl --config tuned.toml` is deterministic,
 so before/after comparisons are exact.
 
