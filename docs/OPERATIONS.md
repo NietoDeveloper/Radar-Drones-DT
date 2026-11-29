@@ -14,9 +14,7 @@ WantedBy=multi-user.targetable).
 
 ## 2. Security
 
-The full model, role matrix and hardening checklist are in [SECURITY.md](SECURITY.md). Operational minimum:
-ager;
-   put only the printed `[[api.keys]]` record (a hash) in the config. The CLI refuses to bind a non-loopback
+The full model, role matrix and hardening loopback
    address without keys.
 2. TLS: `--tls-cert/--tls-key` or a reverse proxy. Behind a proxy set `api.trust_proxy_headers = true` (and only then).
 3. Sign every sensor that sends over UDP/TCP; `require_signatures = true`; firewall 9100/udp and 9101/tcp.
