@@ -17,9 +17,7 @@ classifier into a near-certain tr
 pe (`complex64` slow-time samples + PRF) and extend `make_dataset` or
    write your own loader.
 3. Retrain; evaluate on held-out *sites/days*, not only held-out samples.
-4. Optional: replace the model with a CNN on spectrograms or range-Doppler maps. Implement
-   `predict_proba(iq, prf_hz) -> np.ndarray[3]` in the order `[drone, bird, clutter]` and pass it:
-   `Pipeline(settings, classifier=MyCnn())`. No other code changes.
+4. Optional: replace the model with a CNN 
 5. Keep per-band models: the packaged one assumes X band (λ = 3 cm).
 
 ## 6.1 Limits to respect
