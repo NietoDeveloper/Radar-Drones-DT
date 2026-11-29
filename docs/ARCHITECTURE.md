@@ -16,10 +16,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
 | Hash-chained audit log | Tamper evidence without external infrastructure |
-| Drop-oldest back-pressure | A slow consumer must never stall tracking |
-| SQLite first, `Store` protocol | Zero-dependency edge deployments; seam for TimescaleDB |
-
-## 8. Extension points
+| Drop-oldest back-pressure | A slow 
 
 | To add… | Do this |
 |---|---|
