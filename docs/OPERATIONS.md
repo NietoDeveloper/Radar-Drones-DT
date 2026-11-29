@@ -14,9 +14,7 @@
   upserted too).
 
 ## 6. Capacity
-
-Measured on one general-purpose core (offline data time, no network): 500 simultaneous targets ≈ 112 ms
-per 2 s scan (p99 184 ms), i.e. about 5.6 % of one core. Classifying one micro-Doppler dwell costs
+ of one core. Classifying one micro-Doppler dwell costs
 ≈ 0.4 ms, so 100 dwells/s ≈ 4 % of a core. These are single-machine measurements: re-measure on your
 hardware with `sdt-radar bench --targets N` and keep a safety margin.
 
