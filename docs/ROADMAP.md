@@ -15,9 +15,7 @@ IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion;
 * Horizontal scaling: partitioned tracking by sector, multi-node fusion hub for distributed SDR nodes.
 * CNN classifiers over range-Doppler and spectrograms (ONNX runtime), per-band models, drift monitoring.
 * Passive-radar (DVB-T/4G/5G) and RF-fingerprint processing chains feeding position fixes.
-* PTZ cueing API (slew-to-track for EO/IR confirmation); evidence export for incident reports.
-* OIDC/SSO and user accounts; encryption at rest; formal threat-model review and external penetration test.
-
+* PTZ cueing API (slew-to-track for EO/IR confirmation); evidence export for incident report
 ## Cross-cutting
 
 * Every behaviour change ships with a scenario test and updated measurements in the README.
