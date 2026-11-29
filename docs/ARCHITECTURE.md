@@ -12,10 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radait for 8 s,) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
-to the established track; two well-known crossing targets do not.
-`Track.confidence` = `(1 − 0.5^(hits−1)) × (0.4 + 0.6 × freshness)` — a monotone, explainable score, **not** a
-calibrated probability.
-* **Clock sync is assumed** (NTP/PTP) — and, for signed sensors, enforced by the skew window.
+to the established track; two well-known crossing targets do not.ed sensors, enforced by the skew window.
 * **Latency budget (live, measured):** reorder window 200 ms + tick 50 ms ≈ 250 ms ingest→tracked
   (p50 237 ms, p99 249 ms) + ≤ 200 ms to the next WebSocket snapshot ≈ 450 ms worst case.
 
