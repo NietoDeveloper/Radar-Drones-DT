@@ -16,9 +16,7 @@ The full model, role matrix and hardening loopback
 4. Keep NTP/PTP healthy on every host: signature verification depends on a ±30 s clock window.
 5. Back up `data/audit.jsonl`, run `sdt-radar audit-verify` on a schedule, and anchor `GET /api/v1/audit/head`.
 
-## 3. Monitoring
-
-| `counters.rejected_invalid / rejected_sensor / rejected_malformed` rising | Adapter bug, wrong sensor id, garbage on the port | Fix adapter / registration / firewall |
+## 3. Monitoringer / registration / firewall |
 | `rejected_bad_signature`, `rejected_replay`, `rejected_unsigned` > 0 (also in the audit log) | Wrong secret, captured traffic being replayed, spoofing attempt | Check the sensor secret; investigate the source IP; tighten the firewall |
 | `rejected_skew` rising | A signed sensor's clock is off by > 30 s | Fix NTP/PTP on that sensor |
 | `rejected_rate` rising | A sensor (or attacker) exceeds its rate limit | Raise `rate_limit_per_s` if legitimate; otherwise block |
