@@ -16,11 +16,6 @@
 timestamps. Delivery is asynchronous, retried with back-off, bounded (drops counted in `sdt_webhook_total`).
 
 ## 4. Tuning guide
- values |
-| Tracks fragment when targets turn | Manoee false tracks |
-| Coasting ghosts linger | `max_coast_s` too long | ↓ (e.g. 5 s) |
-| Targets lost during short occlusions | `max_coast_s` too short | ↑ (12 s) |
-| Display lags | Reorder window | `fusion.reorder_window_s` ↓ (0.1), `api.snapshot_hz` ↑ |
 | Alert noise from birds | Class not yet decided | Send micro-Doppler dwells; lower `classifier.decision_threshold`; `alerts.suppress_class_above` |
 
 Always tune by **replaying a recording**: `sdt-radar replay raw.jsonl --config tuned.toml` is deterministic,
