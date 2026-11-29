@@ -14,8 +14,6 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 mire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `Sensorare1 errors), TOML loader, env override |
 | `fusion/` | Conversion (polar / angular / geodetic), reorder buffer, batching |
-| `tracking/` | Kalman/EKF primitives, measurement linearisations, IMM, `Track`, `MultiTargetTracker` |
-| `classification/` | Micro-Doppler synthesis, features, logistic model |
 | `alerts/` | Zones, alert state machine, risk |
 | `security/` | API keys + roles, rate limit + lockout, HMAC signing + replay cache, WS tickets, audit chain |
 | `storage/` | `Store` protocol, memory + SQLite |
