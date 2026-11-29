@@ -13,9 +13,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
       ▼            │              ▼
   Store · WS · webhooks     Store · REST ·
    when `require_signatures`) → timestamp within the clock-skew window → replay cache → schema validation.
-   Every rejection has its own counter; signature failures and replays are written to the audit log.
-   In-process callers (`Pipeline.ingest`, simulator, replay) are trusted and skip the guard.
-2. **Validation (`models.Detection`).** Exactly one geometry: *polar* (range/azimuth/elevation),
+   Every rejection has its own counter; signature geometry: *polar* (range/azimuth/elevation),
    *angular* (azimuth/elevation only — EO/IR, acoustic and RF direction finders) or *geodetic*
    (lat/lon/alt). Finite numbers, ranges, plausible time, no unknown fields.
 3. **Conversion (`fusion/measurement.py`).**
