@@ -11,8 +11,7 @@ site trial.
 |---|---|---|---|---|
 | **FMCW** (frequency-modulated continuous wave) | 0.5 – 3 km | No near-range blind zone, compact, low power, fine range resolution | Shorter range; leakage and cacy | Low-cost dense networks |
 | **RF detection / DF** | 1 – 10 km | Finds control/video links, sometimes the pilot | Blind to autonomous / link-silent drones | Complement to radar |
-| **Remote ID receiver** | ~1 – 3 km | Identity + position from cooperative drones | Cooperative only; spoofable | Identity / compliance |
-| **EO/IR (PTZ)** | 1 – 3 km | Visual confirmation, evidence | Weather/light; narrow FOV | Cued confirmation |
+| **Remote ID receiver** | ~1 – 3 km | Ideconfirmation |
 | **Acoustic arrays** | 0.3 – 1 km | Passive, cheap, works behind obstacles | Short range, noise sensitive | Dense local coverage |
 
 The same table is available from the CLI: `sdt-radar catalog`.
