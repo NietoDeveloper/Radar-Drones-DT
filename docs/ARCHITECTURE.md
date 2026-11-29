@@ -13,6 +13,3 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 |---|---|llowing tentative/coasting tracks produced false confirmations and ghosts |
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
-| Drop-oldest back-pressure | A slow 
-_lin` in `tracking/meas.py` and a conversion branch in `fusion/measurement.py` |
-| A classifier (CNN) | Implement `practly this) |
