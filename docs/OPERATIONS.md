@@ -14,9 +14,7 @@ The full model, role matrix and hardening loopback
 4. Keep NTP/PTP healthy on every host: signature verification depends on a ±30 s clock window.
 5. Back up `data/audit.jsonl`, run `sdt-radar audit-verify` on a schedule, and anchor `GET /ap
 | `buffer_dropped > 0` | Backlog beyond `inge
-| `step_ms.p99` approaching the scan period | Too many tracks per core | Reduce load / raise gate efficiency / scale out (roadmap) |
-| `tracker.dropped_capacity > 0` | `max_tracks` reached | Raise `tracker.max_tracks` or investigate clutter storm |
-| `tracks_by_status.tentative` consistently large | Clutter / false-alarm storm | Tune the radar CFAR, raise `confirm_hits` |
+| `step_ms.p99` approaching the scan period | Too many tracks per core | Reduce load / raise gate effici
 | `sensors[*].last_rx` stale (`/api/v1/sensors` `last_seen_age_s`) | Sensor or network down | Check the sensor |
 | `ws.dropped` rising | Slow WebSocket clients | Fix the client / network |
 | `counters.step_errors` > 0 | An unexpected exception in a pipeline step (logged) | Read the server log |
