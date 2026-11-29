@@ -5,21 +5,7 @@ Coordinates: WGS-84 `lat`/`lon` in degrees, `alt_m` metres above the ellipsoid; 
 Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 
 **Authentication (v2).** When keys are configured (`[[api.keys]]` or the legacy `SDT_RADAR_API_KEY`) every
-`/api/v1/*` and `/metrics` request needs `X-API-Key: sdtr_<id>_<secret>`. Roles are hierarchic
-| Status | Meaning |4 chars `[A-Za-z0-9-]`, to
-
-```json
-```json
-{
-  "alert_id": "9f31c0aa51de", "type": "zone_intrusion", "level": "critical", "state": "apped at `warning`).
-`state`: `open` | `closed`. `risk` ∈ [0, 1] = class weight × proximity × level weight.
-
-## 4. REST endpoints
-
-| Method & path | Role | Parameters | Response |
-|---|---|---|---|
-| `GET /health` | none | – | `{status, version, uptime_s, tracks, sensors, ws_clients}` |
-| `GET /metrics` | viewer (or none if `metrics_public`) | – | Prometheus text exposition (see OPERATIONS.md) |
+`/api/v1/*` and `/metrics` request needs `Xic`) | – | Prometheus text exposition (see OPERATIONS.md) |
 | `GET /api/v1/auth/whoami` | viewer | – | `{key_id, role}` |
 | `POST /api/v1/auth/ws-ticket` | viewer | – | `{ticket, expires_in_s}` — single use |
 | `GET /api/v1/audit` | admin | `limit` (≤ 1000) | last audit records (hash-chained) |
