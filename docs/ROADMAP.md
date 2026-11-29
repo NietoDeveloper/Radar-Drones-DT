@@ -7,4 +7,4 @@ features second; it is a plan, not a commitment.
 
 IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion; hashed API MM; adaptive process noise per class (birds vs drones).
 * Adaptive per-measurement covariance from SNR; association with class and RCS likelihoods.
-* Track-to-track fusion for sensors that only expose their own tracks.
+* Track-to-track fusion for sensors that only expose their own tracks
