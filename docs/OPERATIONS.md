@@ -16,11 +16,7 @@
 timestamps. Delivery is asynchronous, retried with back-off, bounded (drops counted in `sdt_webhook_total`).
 
 ## 4. Tuning guide
-
-| Symptom | Likely cause | Knob |
-|---|---|---|
-| Tracks fragment on manoeuvres (ID switches) | Gate too tight / process noise too low | `tracker.gate_chi2` ↑ (21.1 → 25), `sigma_accel_h_mps2` ↑ |
-| Two tracks on one target | Sensors disagree (azimuth offset, time skew) | Fix `north_offsensor σ values |
+ values |
 | Tracks fragment when targets turn | Manoeuvre model too quiet | `imm_sigma_h_mps2` second value ↑ (8 → 10); check `imm_enabled` |
 | Velocity looks jittery or overconfident | Doppler noise too low for your radar | sensor `sigma_radial_velocity_mps` ↑ (1.5 → 2–3) or `use_doppler = false` |
 | Cross-range error large at long range | No second angle source | Add an EO/IR / DF bearing sensor (angular detections) |
