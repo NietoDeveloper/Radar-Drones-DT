@@ -15,11 +15,7 @@ phase-modulate the return around it:
 **Per-track evidence.** Each dwell% per-dwell
 classifier into a near-certain track-level label (tested: 6 dwells at 10 dB SNR → bird with > 0.9).
 
-## 4. Measured performance (synthetic, held-out seeds)
-
-| Metric | Value |
-|---|---|
-| Per-dwell accuracy, all SNR 4–25 dB | **91 %** |
+## 4. Measured performance (synthetic, **91 %** |
 | Drone recall / bird recall / clutter recall | 97 % / 94 % / 81 % |
 | Clutter mistaken for bird | the main error (≈ 10–16 %) |
 | Drone ↔ bird confusion | < 5 % per dwell in tests (the confusion that matters) |
