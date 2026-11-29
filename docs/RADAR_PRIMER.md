@@ -13,13 +13,7 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 
 ## 4. Requirements and where each is addressed
 
-| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirmation, speed plausibility, micro-Doppler class, b
-
-## 5. Suggested path
-
-1. Pick a medium-range commercial FMCW or phased-array radar with an SDK that exposes plots/tracks.
-2. Write a small adapter that emits `Detection` JSON (see SENSOR_INTEGRATION.md); register the sensor.
-3. Run `serve`, point a map frontend at the WebSocket, record raw detections (`storage.recorder_path`).
+| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirat the WebSocket, record raw detections (`storage.recorder_path`).
 4. Replay recordings (`sdt-radar replay`) to tune tracker gates and alert zones without flying.
 5. Collect labelled micro-Doppler dwells (drone / bird / clutter) and retrain the classifier.
 6. Add Remote ID / RF / EO-IR sources as position fixes; verify fusion improves accuracy on your site.
