@@ -14,9 +14,7 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 | 403 | valid key, insufficient role |
 | 429 | per-IP rate limit, or temporary lockout after repeated failures (`Retry-After` header) |
 | 413 | request body larger than `api.max_body_bytes` |
-
-Browsers: do **not** put the key in a WebSocket URL — request a one-time ticket (see §5). `/health` is open and
-returns no sensitive data. Every response carries `X-Request-ID` (send your own, 8–64 chars `[A-Za-z0-9-]`, to
+esponse carries `X-Request-ID` (send your own, 8–64 chars `[A-Za-z0-9-]`, to
 correlate logs) and hardening headers. See [SECURITY.md](SECURITY.md). Examples below are illustrative values.
 
 ## 1. Track object (`TrackOut`)
