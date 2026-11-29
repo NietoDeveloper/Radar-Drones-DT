@@ -10,9 +10,7 @@
 ## 5. Storage, retention, backups
 
 | Symptom | Check |
-|---|---|
-| No tracks appear | `/api/v1/sensors` (detections > 0?), metrics `rejected_*`, sensor registered with the same id, `t` is current epoch seconds |
-| Tracks appear in the wrong place | Azimuth convention / `north_offset_deg`, sensor coordinates, elevation sign |
+|---|---|ntion / `north_offset_deg`, sensor coordinates, elevation sign |
 | Tracks appear but never confirm | Speed > `max_confirm_speed_mps`; too few hits in `confirm_window_s`; check timestamps |
 | Everything is ~seconds late | A sensor clock is ahead; compare `t` with server time |
 | `serve` exits with code 2 | Non-loopback host without an API key |
