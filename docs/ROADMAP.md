@@ -7,7 +7,7 @@ features second; it is a plan, not a commitment.
 
 IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion; hashed API keys with roles,
 lockout and rate limits, WebSocket tickets, signed ingest with replay protection, hash-chained audit log,
-hardening headers; Prometheus, structured logs, retention, signed webhooks, edge forwarder with HTTPS.
+hardening headers; Prometheus, structured logs, retention, signed webhooks, edge forwarderh HTTPS.
 
 ## v2.1 — real data and storage
 
