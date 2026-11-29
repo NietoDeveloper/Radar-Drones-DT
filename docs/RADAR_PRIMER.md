@@ -20,9 +20,7 @@ R_max⁴ = Pt · G² · λ² · σ · G_int / ( (4π)³ · k · T · B · F · L
 `sdt-radar budget` implements it (`radar/equation.py`):
 
 ```bash
-sdt-radar budget --power-w 10 --gain-dbi 35 --freq-ghz 10 --bandwidth-mhz 5 --integration-db 30
-# max detection range (0.01 m² at SNR>=13.0 dB): 3,457 m
-# range resolution: 29.98 m   velocity resolution (50 ms dwell): 0.30 m/s
+sdt-radar budget --power-w 10 --gain
 ```
 
 Rules of thumb it encodes: range scales with the **fourth root** of power and RCS; SNR falls
