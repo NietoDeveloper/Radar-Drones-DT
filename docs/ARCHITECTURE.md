@@ -15,10 +15,6 @@ sensor ─► UDP / TCP / HTTP ────────────────�
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevatoldbatched per
    `(sensor, time bucket 0.25 s)`.
-5. **Tracking (`tracking/`).** §3.
-6. **Classification.** Each matched measur
-9. **Publication.** REST reads live state; WebSocket snapshots at 5 Hz; Prometheus at `/metrics`.
-
 ## 3. The tracker
 
 State `x = [x y z vx vy vz]` (ENU, metres, m/s) with covariance `P`, held **per motion model** by an IMM
