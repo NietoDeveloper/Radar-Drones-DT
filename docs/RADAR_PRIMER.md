@@ -17,7 +17,4 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 6. Add Remote ID / RF / EO-IR sources as position fixes; verify fusion improves accuracy on your site.
 7. Move storage to TimescaleDB if retention/analytics require it (`docs/timescale_schema.sql`).
  for
-acoustic) and SDR hardware (HackRF, USRP) are useful for building low-cost sensor nodes. They are
-**not** dependencies of this repository; their outputs would enter through the ingest adapters.
-Stone Soup and filterpy are good references for more advanced tracking (JPDA, MHT, non-linear models) — this
-repository implements its own compact IMM tracker with no extra dependencies.
+acoustic) and SDR hardware (
