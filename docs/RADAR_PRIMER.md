@@ -17,9 +17,6 @@ pulses for pulsed radars). Treat the output as a first-order estimate.
 
 ## 4. Requirements and where each is addressed
 
-| Requirement | Hardware or software? | Where / how |
-|---|---|---|
-| Detect RCS 0.01 m² at ≥ 2–5 km | **Hardware** (power, gain, band, integration) | `sdt-radar budget`; vendor datasheet; site trial |
 | Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measured ~1 ms per scan on the perimeter scenario, ~112 ms for 500 targets) |
 | Pd ≥ 90 % | Hardware Pd + tracker continuity | Coasting/re-acquisition; simulator scores track-level detection ≥ 99 % |
 | Low false alarms | Both | M-of-N confirmation, speed plausibility, micro-Doppler class, bird suppression |
