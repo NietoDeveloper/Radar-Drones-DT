@@ -10,9 +10,6 @@
 ## 5. Storage, retention, backups
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
-  every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`ile are
-  upserted too).
-
 ## 6. Capacity
  of one core. Classifying one micro-Doppler dwell costs
 ≈ 0.4 ms, so 100 dwells/s ≈ 4 % of a core. These are single-machine measurements: re-measure on your
