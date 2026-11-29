@@ -9,8 +9,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh reference time (`einsum`).
-* Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings are
-    counted (`angular_unmatched`); a bearing can never *start* a track.
+* Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
   across the scan) before the update.it gates in |
 | coasting / confirmed → deleted | no hit for 8 s, **or** speed estimate > 70 m/s (kinematically impossible) |
