@@ -15,10 +15,6 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 
 ```
 R_max⁴ = Pt · G² · λ² · σ · G_int / ( (4π)³ · k · T · B · F · L · SNR_min )
-```
-
-`sdt-radar budget` implements it (`radar/equation.py`):
-
 ```bash
 sdt-radar budget --power-w 10 --gain
 ```
