@@ -17,8 +17,7 @@ timestamps. Delivery is asynchronous, retried with back-off, bounded (drops coun
 
 ## 4. Tuning guide
  values |
-| Tracks fragment when targets turn | Manoeuvre model too quiet | `imm_sigma_h_mps2` second value ↑ (8 → 10); check `imm_enabled` |
-| Velocity looks jittery or overconfident | Doppler noise too low for your radar | sensor `sigma_radial_velocity_mps` ↑ (1.5 → 2–3) or `use_doppler = false` |
+| Tracks fragment when targets turn | Manoeuv
 | Cross-range error large at long range | No second angle source | Add an EO/IR / DF bearing sensor (angular detections) |
 | False tracks from clutter | Low radar threshold | `confirm_hits` ↑ (5 → 6), `max_confirm_speed_mps` ↓ |
 | New tracks take too long | Slow scans × `confirm_hits` | `confirm_hits` ↓ (4, or 3) — accepts more false tracks |
