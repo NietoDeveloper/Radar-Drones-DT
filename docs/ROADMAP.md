@@ -8,9 +8,7 @@ features second; it is a plan, not a commitment.
 IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion; hashed API keys with roles,
 lockout and rate limits, WebSocket tickets, signed ingest with replay protection, hash-chained audit log,
 hardening headers; Prometheus, structured logs, retention, signed webhooks, edge forwarderh HTTPS.
-
-## v2.1 — real data and stor
-* Recorded-data tooling: label dwells, rr-key rate limits.
+ rate limits.
 * mTLS option for edge → hub links. IMM; adaptive process noise per class (birds vs drones).
 * Adaptive per-measurement covariance from SNR; association with class and RCS likelihoods.
 * Track-to-track fusion for sensors that only expose their own tracks.
