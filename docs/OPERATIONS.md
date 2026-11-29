@@ -11,6 +11,4 @@
 
 ## 8. Upgrade and compatibility
 
-The API is versioned under `/api/v1` and the WebSocket carries `protocol: 1` in `hello`. Config unknown
-keys are errors, so upgrade notes list renamed keys. The packaged classifier file records its feature
-names and is rejected if they do not match the code.
+The API is versioned under `/api/v1` 
