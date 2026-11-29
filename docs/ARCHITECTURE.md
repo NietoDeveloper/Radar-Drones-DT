@@ -9,5 +9,3 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.s, body
 | `logsetup.py` | Text/JSON logging wits
-| Decision | Reason / measurement |
-|---|---|llowing tentative/coasting tracks produced false confirmations and ghosts |
