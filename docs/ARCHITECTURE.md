@@ -13,10 +13,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
     counted (`angular_unmatched`); a bearing can never *start* a track.
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
   across the scan) before the update.
-* Mixed-sensor or mixed-geometry batches are split and processed per `(sensor, geometry)` in time order.
-
-### 3.4 Lifecycle
-
+* Mixed-sensor or mixed-geometry batches are split and processed per `(sensor, geometry)` in time 
 | Transition | Rule (defaults) |
 |---|---|
 | tentative → confirmed | ≥ **5** hits within 12 s **and** speed estimate ≤ 50 m/s |
