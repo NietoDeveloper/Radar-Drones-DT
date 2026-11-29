@@ -9,9 +9,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh reference time (`einsum`).
-* Position batches: Euclidean coarse gate, then exact `d² = yᵀ(P_pos + R_meas)⁻¹y` (batched solve); accept
-  `d² < 21.1`; Hungarian assignment in two stages (confirmed/coasting first, then tentative).
-* **Bearing-only batches:** gate in angle space (`d²` with the 2×2 predicted angular covariance + R, closed
+* Position batches: Euclidean coarse gate, then exact `d² = yᵀ(P_pos + R_meas)⁻¹y` (batched solve); accsed
   form, χ² 13.8), Hungarian assignment; matched bearings update the track through the EKF.
   * They **refine only `confirmed` tracks** and **never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings are
     counted (`angular_unmatched`); a bearing can never *start* a track.
