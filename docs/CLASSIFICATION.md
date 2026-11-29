@@ -5,4 +5,4 @@
 A target moving radially at `v` shifts the carrier by `f_d = 2v/λ` (the **body line**). Moving parts
 phase-modulate the return around it:
 
-* **Multirotor:** 4–8 rotors × 2
+* **Multirotor:** 4–8 rotors 
