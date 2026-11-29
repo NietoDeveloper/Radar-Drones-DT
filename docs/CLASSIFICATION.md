@@ -17,9 +17,7 @@ classifier into a near-certain tr
 
 ## 5. What this does NOT prove
 l
-radars add range-cell leakage, antenna patterns, multipath, receiver non-linearities, real animal and
-
-1. Record labelled dwells at your site (drone flights with known models; bird-rich periods; rain/clutter).
+radars add range-cell leakage, site (drone flights with known models; bird-rich periods; rain/clutter).
 2. Export them in the same shape (`complex64` slow-time samples + PRF) and extend `make_dataset` or
    write your own loader.
 3. Retrain; evaluate on held-out *sites/days*, not only held-out samples.
