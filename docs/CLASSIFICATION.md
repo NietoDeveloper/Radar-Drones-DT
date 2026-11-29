@@ -16,8 +16,7 @@ classifier into a near-certain tr
 | Drone recall / bird recall / clutter recall | ≈ 90 % / 95 % / 96 % |
 
 ## 5. What this does NOT prove
-
-These numbers come from signatures made by the same generator that built the training set. Real
+l
 radars add range-cell leakage, antenna patterns, multipath, receiver non-linearities, real animal and
 drone variety (large birds, flocks, small drones with folding props, helicopters, fixed-wing drones with a
 single pusher propeller). **Treat the classifier as a working, testable baseline and a plug-in point, not
