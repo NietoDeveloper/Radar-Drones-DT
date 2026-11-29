@@ -9,12 +9,7 @@
 | Docker | `docker build -t sdt-drone-radar .` then `docker run -e SDT_RADAR_API_KEY=… -p 8080:8080 -p 9100:9100/
    address without keys.
 `GET /health` is for load balancers (ent report can be traced through the logs.
-
-### 3.3 Webhooks
-
-```toml
-timestamps. Delivery is asynchronous, re
-Always tune by **replaying a recording**: `sdt-radar replay raw.jsonl --config tuned.toml` is deterministic,
+radar replay raw.jsonl --config tuned.toml` is deterministic,
 so before/after comparisons are exact.
 
 ## 5. Storage, retention, backups
