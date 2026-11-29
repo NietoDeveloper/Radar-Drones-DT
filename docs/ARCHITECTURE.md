@@ -12,7 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
   across the scan) before the update.it gates in |
-| coasting / confirmed → deleted | no hit for 8 s, **or** speed estimate > 70 m/s (kinematically impossible) |
+| coasting / confirmed → deleted | no hit for 8 s,) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
 to the established track; two well-known crossing targets do not.
 `Track.confidence` = `(1 − 0.5^(hits−1)) × (0.4 + 0.6 × freshness)` — a monotone, explainable score, **not** a
