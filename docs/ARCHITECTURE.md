@@ -13,8 +13,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radait for 8 s,) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
 to the established track; two well-known crossing targets do not.ed sensors, enforced by the skew window.
-* **Latency budget (live, measured):** reorder window 200 ms + tick 50 ms ≈ 250 ms ingest→tracked
-  (p50 237 ms, p99 249 ms) + ≤ 200 ms to the next WebSocket snapshot ≈ 450 ms worst case.
+* **Latency budget (live, measured):** reorde
 
 ## 5. Concurrency
 
