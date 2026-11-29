@@ -15,7 +15,4 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
 | Drop-oldest back-pressure | A slow 
 _lin` in `tracking/meas.py` and a conversion branch in `fusion/measurement.py` |
-| A classifier (CNN) | Implement `predict_proba(iq, prf_hz) -> probs[drone, bird, clutter]`, pass `Pipeline(classifier=…)` |
-| A motion model | Add a σ pair to `imm_sigma_*` (or extend `Imm` with a non-CV model) |
-| A store | Implement the `Store` protocol (`docs/timescale_schema.sql` is the starting schema) |
-| An alert channel | Subscribe with `Pipeline.add_alert_listener` (webhooks do exactly this) |
+| A classifier (CNN) | Implement `practly this) |
