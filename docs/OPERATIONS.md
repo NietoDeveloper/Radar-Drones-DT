@@ -11,9 +11,7 @@
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
   every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`. A hard kill can lose
-  up to ~200 ms of queued writes.
-* **Growth estimate:** one point per conf
-* **Retention:** set `storage.retention_days` and the service prunes hourly (points, lost tracks and closed
+  up to ~200 ms of queued writes.losed
   alerts older than that; each run is audited). The `SqliteStore.prune()` method is still available for manual use.
 * **Raw log:** `storage.recorder_path` grows without bound; rotate with `logrotate` (`copytruncate`).
 * **Backup:** copy the database with `sqlite3 radar.db ".backup backup.db"` (consistent under WAL).
