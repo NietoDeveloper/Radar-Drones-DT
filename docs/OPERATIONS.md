@@ -13,12 +13,6 @@
 ### 3.3 Webhooks
 
 ```toml
-[[notify.webhooks]]
-url = "https://hooks.example.com/radar"
-secret_env = "SDT_WEBHOOK_SECRET"
-min_level = "warning"        # info | warning | critical
-```
-Receivers verify `X-SDT-Signature` (`sha256=` + HMAC-SHA256 of `X-SDT-Timestamp + "." + body`) and reject old
 timestamps. Delivery is asynchronous, retried with back-off, bounded (drops counted in `sdt_webhook_total`).
 
 ## 4. Tuning guide
