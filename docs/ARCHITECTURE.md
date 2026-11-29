@@ -12,11 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radaiwindow.
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 mire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `Sensorare1 errors), TOML loader, env override |
-| `fusion/` | Conversion (polar / angular / geodetic), reorder buffer, batching |
-| `alerts/` | Zones, alert state machine, risk |
-| `security/` | API keys + roles, rate limit + lockout, HMAC signing + replay cache, WS tickets, audit chain |
-| `storage/` | `Store` protocol, memory + SQLite |
-| `pipeline.py` | Orchestrator; ingest guard; deterministic |
+| `fusion/` | Conversion (polar / angular / geodetic), reorder buffer, batching |deterministic |
 | `runtime.py` | Async tick, servers, hub, retention |
 | `api/` | FastAPI app (RBAC), ASGI guards (headers, body limit, request id), WebSocket hub, Prometheus |
 | `notify.py` | Signed webhooks |
