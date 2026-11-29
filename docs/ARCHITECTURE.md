@@ -15,11 +15,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
       │            ▲              │ ▲
       │            │              │ └── classifier posterior per track (micro-Doppler dwell)
       ▼            │              ▼
-  Store · WS · webhooks     Store · REST · WS · /metrics
-```
-
-### Stage by stage
-s with a secret, or all
+  Store · WS · webhooks     Store · REST ·
    when `require_signatures`) → timestamp within the clock-skew window → replay cache → schema validation.
    Every rejection has its own counter; signature failures and replays are written to the audit log.
    In-process callers (`Pipeline.ingest`, simulator, replay) are trusted and skip the guard.
