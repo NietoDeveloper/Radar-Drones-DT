@@ -9,11 +9,6 @@
    address without keys.
 ## 5. Storage, retention, backups
 
-* **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
-## 6. Capacityand keep a safety margin.
-
-## 7. Troubleshooting
-
 | Symptom | Check |
 |---|---|
 | No tracks appear | `/api/v1/sensors` (detections > 0?), metrics `rejected_*`, sensor registered with the same id, `t` is current epoch seconds |
