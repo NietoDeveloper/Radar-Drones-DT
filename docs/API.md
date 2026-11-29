@@ -11,15 +11,7 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 ```json
 ```json
 {
-  "alert_id": "9f31c0aa51de", "type": "zone_intrusion", "level": "critical", "state": "open",
-  "track_id": "c0a2bba78b6e", "zone_id": "core", "zone_name": "Protected core",
-  "opened_at": 1795000071.2, "updated_at": 1795000071.2, "closed_at": null,
-  "risk": 1.0, "target_class": "drone",
-  "message": "drone track inside 'Protected core'", "lat": 4.7112, "lon": -74.0719, "alt_m": 2701.4
-}
-```
-
-`type`: `zone_intrusion` | `zone_approach` (predicted entry within `alerts.lookahead_s`, level capped at `warning`).
+  "alert_id": "9f31c0aa51de", "type": "zone_intrusion", "level": "critical", "state": "apped at `warning`).
 `state`: `open` | `closed`. `risk` ∈ [0, 1] = class weight × proximity × level weight.
 
 ## 4. REST endpoints
