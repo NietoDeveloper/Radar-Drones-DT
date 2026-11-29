@@ -14,8 +14,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 ms pipeline tick, WebSocket hub, REST, retention task | `Pipeline` guarded by an `RLock` |
 | SQLite writer thread | queue → `executemany` → commit every 200 ms | `SimpleQueue` |
-| Webhook thread | bounded queue → signed POST with retry/back-off | queue only |
-| Forwarder thread (edge) | bounded deque → batched HTTPS POST | deque + condition |
+| Webhook thread | bounded queue → signe
 
 Back-pressure everywhere sheds the **oldest** data and counts it: reorder buffer, WebSocket queues (16),
 webhook queue (1 000), forwarder queue (50 000). Nothing waits on a slow consumer.
