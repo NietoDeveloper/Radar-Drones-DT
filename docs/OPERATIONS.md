@@ -10,10 +10,6 @@
 
 The full model, role matrix and hardening loopback
    address without keys.
-2. TLS: `--tls-cert/--tls-key` or a reverse p and 9101/tcp.
-4. Keep NTP/PTP healthy on every host
-| `sensors[*].last_rx` stale (`/api/v1/sensors
-
 `GET /health` is for load balancers (always open).
 
 ### 3.1 Prometheus
