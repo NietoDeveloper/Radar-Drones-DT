@@ -18,9 +18,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
 5. **Tracking (`tracking/`).** §3.
 6. **Classification.** Each matched measurement carrying a micro-Doppler dwell updates the track's
    `ClassPosterior`.
-7. **Alerting.** Evaluated at most every 0.5 s over live tracks; events go to the store, the WebSocket
-   hub and the (optional) signed webhooks.
-8. **Persistence.** Confirmed tracks write metadata + one point per `point_interval_s`; optional hourly
+7. **Alerting.** Evaluated at most every 0metadata + one point per `point_interval_s`; optional hourly
    retention pruning.
 9. **Publication.** REST reads live state; WebSocket snapshots at 5 Hz; Prometheus at `/metrics`.
 
