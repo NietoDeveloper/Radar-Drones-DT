@@ -11,10 +11,6 @@ site trial.
 |---|---|---|---|---|
 but suffer more from rain attenuation. The packaged classifier assumes **X band** (10 GHz).
 
-## 3. Sizing a radar: the range equation
-s with the **fourth root** of power and RCS; 
-pulses for pulsed radars). Treat the output as a first-order estimate.
-
 ## 4. Requirements and where each is addressed
 
 | Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measured ~1 ms per scan on the perimeter scenario, ~112 ms for 500 targets) |
