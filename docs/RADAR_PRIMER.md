@@ -9,7 +9,4 @@ site trial.
 
 | Type | Typical range | Strengths | Weaknesses | Best for |
 |---|---|---|---|---|
-but suffer more from rain attenuation. The packaged classifier assumes **X band** (10 GHz).
-
-## 4. Requirements and where each is a
 acoustic) and SDR hardware (
