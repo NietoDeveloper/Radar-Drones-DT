@@ -8,13 +8,13 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 ```
 sensor ─► [edge forwarder: sign · batch · HTTPS] ─┐
 sensor ─► UDP / TCP / HTTP ───────────────────
-      │            ▲              │ ▲
+      │            ▲              
       │            │              │ └── c ·
    when `require_signatures`) → timestamp wture geometry: *polar* (range/azimuth/elevation),to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
      (grows with range, anisotropic); keeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevatoldbatched per
-   `(sensor, time bucket 0.25 s)`.
+   `(sensor, time bucket 0.25 s)`.1
 ## 3. The tracker
 
 State `x = [x y z vx vy vz]` (ENU, metres, m/s) with covariance `P`, held **per motion model** by an IMM
