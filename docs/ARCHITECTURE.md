@@ -10,9 +10,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh reference time (`einsum`).
 * Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
-* Each matched track is propagated to **its own measurement's timestamp** (rotating radait for 8 s,) |
-| duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
-to the established track; two well-known crossing targets do not.ed sensors, enforced by the skew window.
+* Each matched track is propagated to **its own measurement's timestamp** (rotating radaiwindow.
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 ms pipeline tick, WebSocket hub, REST, retention task | `Pipeline` guarded by an `RLock` |
 | SQLite writer thread | queue → `executemany` → commit every 200 ms | `SimpleQueue` |
