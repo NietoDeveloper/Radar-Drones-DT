@@ -16,10 +16,7 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 | Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirat the 
 6. Add Remote ID / RF / EO-IR sources as position fixes; verify fusion improves accuracy on your site.
 7. Move storage to TimescaleDB if retention/analytics require it (`docs/timescale_schema.sql`).
-
-## 6. Open-source references for prototyping
-
-Passive/RF/acoustic projects (e.g. tacet, passive-radar counter-drone work on DVB-T/4G/5G, VARTA for
+ for
 acoustic) and SDR hardware (HackRF, USRP) are useful for building low-cost sensor nodes. They are
 **not** dependencies of this repository; their outputs would enter through the ingest adapters.
 Stone Soup and filterpy are good references for more advanced tracking (JPDA, MHT, non-linear models) — this
