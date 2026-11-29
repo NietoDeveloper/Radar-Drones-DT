@@ -17,10 +17,6 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 to the established track; two well-known crossing targets do not.
 `Track.confidence` = `(1 − 0.5^(hits−1)) × (0.4 + 0.6 × freshness)` — a monotone, explainable score, **not** a
 calibrated probability.
-
-## 4. Time
-
-* `Pipeline.step(now)` takes time explicitly. Live: `time.time()`; replay/simulation: latest data time.
 * **Clock sync is assumed** (NTP/PTP) — and, for signed sensors, enforced by the skew window.
 * **Latency budget (live, measured):** reorder window 200 ms + tick 50 ms ≈ 250 ms ingest→tracked
   (p50 237 ms, p99 249 ms) + ≤ 200 ms to the next WebSocket snapshot ≈ 450 ms worst case.
