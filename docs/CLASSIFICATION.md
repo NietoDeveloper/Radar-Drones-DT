@@ -8,4 +8,3 @@ phase-modulate the return around it:
 * **Multirotor:** 4–8 rotors × 2–3 blades spinning at 3 000–9 000 rpm. Blade tips mo overlap) → pow
 |---|---|
 | `rms_bandwidth_khz` | Spread 
-## 3. Modelnistic seed; writes the packaged file).
