@@ -7,12 +7,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 
 ```
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
-     its noise for Doppler-aided updates.
-   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh refere
-* Each matched track is propagated to
-| `fusion/` | Conversion (polar / angular / geodetic), reorder buffer, batching |deterministic |
-| `runtime.py` | Async tick, servers, hub, retention |
-| `api/` | FastAPI app (RBAC), ASGI guards (headers, body limit, request id), WebSocket hub, Prometheus |
+     its noise for Doppler-aided updates.s, body limit, request id), WebSocket hub, Prometheus |
 | `notify.py` | Signed webhooks |
 | `forwarder.py` | Edge-node collector/forwarder |
 | `logsetup.py` | Text/JSON logging wits
