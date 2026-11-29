@@ -8,11 +8,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 ```
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
-   * Angular: `z = [azimuth, elevatoldbatched per
-   `(sensor, time bucket 0.25 s)`.1
-## 3. The tracker
-
-State `x = [x y z vx vy vz]` (ENU, metres, m/s) with covariance `P`, held **per motion model** by an IMM
+   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion model** by an IMM
 and exposed as the moment-matched fusion.
 
 ### 3.1 Interacting Multiple Model (`tracking/imm.py`)
