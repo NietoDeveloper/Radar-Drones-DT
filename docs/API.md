@@ -9,15 +9,6 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 | Status | Meaning |4 chars `[A-Za-z0-9-]`, to
 
 ```json
-{
-  "track_id": "c0a2bba78b6e", "seq": 1, "s
-| `status` | `tentative` (hidden unless requested), `confirmed`, `coasting` (no recent hit; position extrapolated), `lost` (archive only) |
-| `target_class` | `drone`, `bird`, `clutter`, or `unknown` (no/insufficient micro-Doppler evidence) |
-| `class_confidence` | Posterior probability of `target_class` (0 when unknown) |
-— one point per second per confirmed track by default (`storage.point_interval_s`).
-
-## 3. Alert object (`AlertOut`)
-
 ```json
 {
   "alert_id": "9f31c0aa51de", "type": "zone_intrusion", "level": "critical", "state": "open",
