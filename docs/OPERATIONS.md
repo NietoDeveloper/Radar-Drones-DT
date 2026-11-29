@@ -17,10 +17,7 @@ timestamps. Delivery is asynchronous, retried with back-off, bounded (drops coun
 
 ## 4. Tuning guide
  values |
-| Tracks fragment when targets turn | Manoeuv
-| Cross-range error large at long range | No second angle source | Add an EO/IR / DF bearing sensor (angular detections) |
-| False tracks from clutter | Low radar threshold | `confirm_hits` ↑ (5 → 6), `max_confirm_speed_mps` ↓ |
-| New tracks take too long | Slow scans × `confirm_hits` | `confirm_hits` ↓ (4, or 3) — accepts more false tracks |
+| Tracks fragment when targets turn | Manoee false tracks |
 | Coasting ghosts linger | `max_coast_s` too long | ↓ (e.g. 5 s) |
 | Targets lost during short occlusions | `max_coast_s` too short | ↑ (12 s) |
 | Display lags | Reorder window | `fusion.reorder_window_s` ↓ (0.1), `api.snapshot_hz` ↑ |
