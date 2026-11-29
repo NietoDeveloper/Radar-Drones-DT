@@ -12,5 +12,3 @@ phase-modulate the return around it:
 
 **Per-track evidence.** Each dwell% per-dwell
 classifier into a near-certain tr
-## 4. Measured performance (synthetic, **91 %** |
-| Drone recall / bird recall / clutter re
