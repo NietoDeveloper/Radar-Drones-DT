@@ -11,10 +11,7 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 | `GET /api/v1/audit` | admin | `limit` (≤ 1000) | last audit records (hash-chained) |
 | `GET /api/v1/audit/head` | admin | – | `{seq, hash}` of the newest record — anchor it externally |
 | `GET /api/v1/tracks` | viewer | `target_class`, `status`, `min_confidence` (0–1), `include_tentative` (bool), `limit` (≤ 5000) | `TrackOut[]` live |
-| `GET /api/v1/tracks/{track_id}` | viewer | – | `TrackOut` (live, else archived); 404 if unknown |
-| `GET /api/v1/tracks/{track_id}/history` | viewer | `since`, `until`, `limit` (≤ 20000) | `TrackPoint[]` (store; live ring-buffer fallback); 404 if unknown |
-| `GET /api/v1/archive/tracks` | viewer | `status`, `target_class`, `since`, `limit` | `TrackOut[]` from the store (includes `lost`) |
-| `GET /api/v1/alerts` | viewer | `active` (bool), `since`, `limit` | `AlertOut[]` (`active=true` = currently open, exact) |
+| `GET /api/v1/tracks/{track_id}` | viewer |ol), `since`, `limit` | `AlertOut[]` (`active=true` = currently open, exact) |
 | `GET /api/v1/zones` | viewer | – | `Zone[]` |
 | `POST /api/v1/zones` | operator | `Zone` body | 201 `Zone`; 422 on invalid shape; persisted |
 | `DELETE /api/v1/zones/{id}` | operator | – | 204; 404 if unknown |
