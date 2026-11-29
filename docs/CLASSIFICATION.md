@@ -14,8 +14,6 @@ phase-modulate the return around it:
 classifier into a near-certain tr
 ## 4. Measured performance (synthetic, **91 %** |
 | Drone recall / bird recall / clutter recall | ≈ 90 % / 95 % / 96 % |
-pe (`complex64` slow-time samples + PRF) and extend `make_dataset` or
-   write your own loader.
-3. Retrain; evaluate on held-out *sites/days*, not only held-out samples.
+pe (`complex64` slow-time samples + PRF) and extend `make_dataset` ors/days*, not only held-out samples.
 4. Optional: replace the model with a CNN 
 5. Keep per-band models: the packaged one assumes X band (λ = 3 cm).
