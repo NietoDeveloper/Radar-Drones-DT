@@ -15,8 +15,6 @@ STFT (128-sample Hann window, 75 % overlap) → power spectrogram, re-centred on
 | `rms_bandwidth_khz` | Spread around the
 | `spectral_flatness` | Noise-like (clutter) vs structured |
 | `temporal_stationarity` | Mean correlation of each frame's spectrum with the average: high for rotors, low for flapping |y line stands out |
-| `centroid_jitter_khz` | Frame-to-frame wobble of the spectral centroid |
-
 ## 3. Model
 
 Standardised features + squared terms → multinomial logistic regression (numpy at inference, scipy L-BFGS
