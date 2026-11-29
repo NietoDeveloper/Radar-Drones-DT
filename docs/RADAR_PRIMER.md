@@ -10,10 +10,7 @@ site trial.
 | Type | Typical range | Strengths | Weaknesses | Best for |
 |---|---|---|---|---|
 | **FMCW** (frequency-modulated continuous wave) | 0.5 – 3 km | No near-range blind zone, compact, lo
-| **Remote ID receiver** | ~1 – 3 km | Ideconfirmation |
-| **Acoustic arrays** | 0.3 – 1 km | Passive, cheap, works behind obstacles | Short range, noise sensitive | Dense local coverage |
-
-The same table is available from the CLI: `sdt-radar catalog`.
+| **Remote ID receiver** | ~1 – 3 km | Ideco
 
 ## 2. Bands
 
