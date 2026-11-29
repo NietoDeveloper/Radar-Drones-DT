@@ -4,4 +4,4 @@
 
 | Option | Command | Notes |
 |---|---|---|
-| Virtualenv | `pip install . && sdt-radar serve --config /etc/sdt-radar/radar.toml` | Simplest; runs on one core of any Linux/macOS/Windows host with Python ≥ 3
+| Virtualenv | `pip instal
