@@ -8,14 +8,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 ```
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
-   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion model** by an IMM
-and exposed as the moment-matched fusion.
-
-### 3.1 Interacting Multiple Model (`trac
-
-### 3.3 Association
-
-* Predict all tracks together to the batch reference time (`einsum`).
+   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh reference time (`einsum`).
 * Position batches: Euclidean coarse gate, then exact `d² = yᵀ(P_pos + R_meas)⁻¹y` (batched solve); accept
   `d² < 21.1`; Hungarian assignment in two stages (confirmed/coasting first, then tentative).
 * **Bearing-only batches:** gate in angle space (`d²` with the 2×2 predicted angular covariance + R, closed
