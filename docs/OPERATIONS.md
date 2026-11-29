@@ -11,9 +11,7 @@
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
   every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`
-* **Raw log:** `storage.recorder_path` grows without bound; rotate with `logrotate` (`copytruncate`).
-* **Backup:** copy the database with `sqlite3 radar.db ".backup backup.db"` (consistent under WAL).
-* **Zones** created through the API are persisted and reloaded at startup (zones in the config file are
+* **Raw log:** `storage.recorder_path` grows without bound; rotate with `logrotate` (`copytrun are persisted and reloaded at startup (zones in the config file are
   upserted too).
 
 ## 6. Capacity
