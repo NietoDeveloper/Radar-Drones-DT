@@ -11,8 +11,5 @@ IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion;
 * Calibrated existence probability (replace the heuristic `confidence`).
 
 ## v3.0 — scale and advanced sensing
-
-* Horizontal scaling: partitioned tracking by sector, multi-node fusion hub for distributed SDR nodes.
-* CNN classifiers over range-Doppler a
 * Replays of recorded data are the regression suite for tracker tuning.
 * Limitations stay documented next to the claims they qualify.
