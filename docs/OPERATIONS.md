@@ -12,12 +12,7 @@
 
 ### 3.1 Prometheus
     scheme: https
-    tls_config: { ca_file: /etc/prometheus/radar-ca.pem }
-    authorization: { type: Bearer, creden
-
-### 3.2 Structured logs
-
-`[logging] format = "json"` emits one JSON object per line with `request_id` (the `X-Request-ID` of the
+    tls_config: { ca_file: /etc/prometheus/ract per line with `request_id` (the `X-Request-ID` of the
 request, echoed in the response) so a client report can be traced through the logs.
 
 ### 3.3 Webhooks
