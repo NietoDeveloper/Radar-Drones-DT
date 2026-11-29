@@ -12,8 +12,7 @@ STFT (128-sample Hann window, 75 % overlap) → power spectrogram, re-centred on
 
 | Feature | Intuition |
 |---|---|
-| `rms_bandwidth_khz` | Spread around the body line: wide for rotors |
-| `occupied_fraction` | Fraction of bins within 20 dB of the peak |
+| `rms_bandwidth_khz` | Spread around the
 | `spectral_flatness` | Noise-like (clutter) vs structured |
 | `temporal_stationarity` | Mean correlation of each frame's spectrum with the average: high for rotors, low for flapping |
 | `comb_strength` | Autocorrelation peak of the log-spectrum: harmonic comb of blade-pass frequency |
