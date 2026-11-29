@@ -12,13 +12,7 @@
 
 ### 3.1 Prometheus
 
-`GET /metrics` (viewer key, or no key if `api.metrics_public`) serves the standard text format:
-`sdt_tracks{status}`, `sdt_detections_received_total`, `sdt_detections_rejected_total{reason}`,
-`sdt_tracker_events_total{event}`, `sdtcome}`,
-`sdt_audit_suppressed_total`, `sdt_uptime_seconds`.
-
-```yaml
-# prometheus.yml
+`GET /metrics` (viewer key, or no key if `api.metrics_public`) serves the standard text format
 scrape_configs:
   - job_name: sdt-radar
     scheme: https
