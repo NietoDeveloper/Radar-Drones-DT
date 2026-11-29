@@ -15,9 +15,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
   across the scan) before the update.it gates in |
 | coasting / confirmed → deleted | no hit for 8 s, **or** speed estimate > 70 m/s (kinematically impossible) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
-
-The 6-D χ² weighs the velocity difference by both tracks' velocity uncertainty: a poorly known duplicate
-(huge velocity variance) merges into the established track; two well-known crossing targets do not.
+to the established track; two well-known crossing targets do not.
 `Track.confidence` = `(1 − 0.5^(hits−1)) × (0.4 + 0.6 × freshness)` — a monotone, explainable score, **not** a
 calibrated probability.
 
