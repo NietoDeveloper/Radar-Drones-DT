@@ -12,10 +12,7 @@ phase-modulate the return around it:
 | `rms_bandwidth_khz` | Spread 
 ## 3. Model
 
-Standardised features + squared terms → multinomial logistic regression (numpy at inference, scipy L-BFGS
-for training). Packaged weights: `classification/models/microdoppler_v1.npz`; the file records the feature
-names and the loader refuses a mismatch.
-
+Standardised features + squared terms → multinomial logistic regression (numpy at inference, s
 Retrain: `sdt-radar train-classifier` (deterministic seed; writes the packaged file).
 
 **Per-track evidence.** Each dwell yields class probabilities `p`. The track keeps
