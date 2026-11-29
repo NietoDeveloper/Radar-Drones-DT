@@ -14,8 +14,6 @@ and exposed as the moment-matched fusion.
 ### 3.1 Interacting Multiple Model (`tracking/imm.py`)
 → **update** each with the measurement → re-weight by the measurement
 likelihood → **combine**. A single process-noise setting forces a trade-off (tight gates lose turning
-targets, loose ones add noise); the IMM gets bo-rate) | scalar EKF update after the position update; **gated** (χ² 9) so aliased / spoofed Doppler is ignored |
-| `ang_lin` | EO/IR, acoustic, RF direction finders | az/el EKF update with wrapped azimuth innovation; Jacobians verified against finite differences |
 
 Doppler noise defaults to 1.5 m/s (sensor `sigma_radial_velocity_mps`). The *measured* noise is ~0.3 m/s,
 but using it made tracks overconfident in velocity: ID switches rose from 4 to 24 per run in the ablation.
