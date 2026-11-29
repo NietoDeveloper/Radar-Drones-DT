@@ -5,9 +5,7 @@ Coordinates: WGS-84 `lat`/`lon` in degrees, `alt_m` metres above the ellipsoid; 
 Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 
 **Authentication (v2).** When keys are configured (`[[api.keys]]` or the legacy `SDT_RADAR_API_KEY`) every
-`/api/v1/*` and `/metrics` request needs `X-API-Key: sdtr_<id>_<secret>`. Roles are hierarchical:
-**viewer < operator < admin** (the "Role" column below is the *minimum* role). Responses:
-
+`/api/v1/*` and `/metrics` request needs `X-API-Key: sdtr_<id>_<secret>`. Roles are hierarchic
 | Status | Meaning |
 |---|---|
 | 401 | missing / invalid key |
