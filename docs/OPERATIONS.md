@@ -10,5 +10,3 @@
 ## 5. Storage, retention, backups
 
 ## 8. Upgrade and compatibility
-
-The API is versioned under `/api/v1` 
