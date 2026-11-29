@@ -10,7 +10,7 @@
 ## 5. Storage, retention, backups
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
-  every 200 ms; a clean shutdown drains the queue and archives live tracks as `lost`. A hard kill can lose
+  every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`. A hard kill can lose
   up to ~200 ms of queued writes.
 * **Growth estimate:** one point per confirmed track per second; a point row is ~300 bytes of JSON →
   100 tracks ≈ 30 KB/s ≈ 2.6 GB/day. Raise `storage.point_interval_s` to thin it (e.g. 2–5 s).
