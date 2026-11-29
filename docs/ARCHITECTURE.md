@@ -14,11 +14,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
 | Drop-oldest back-pressure | A slow 
-
-| To add… | Do this |
-|---|---|
-| A sensor | Register it (config / `POST /api/v1/sensors`); emit `Detection` JSON; optional per-sensor secret |
-| A new sensor physics | Add a `*_lin` in `tracking/meas.py` and a conversion branch in `fusion/measurement.py` |
+_lin` in `tracking/meas.py` and a conversion branch in `fusion/measurement.py` |
 | A classifier (CNN) | Implement `predict_proba(iq, prf_hz) -> probs[drone, bird, clutter]`, pass `Pipeline(classifier=…)` |
 | A motion model | Add a σ pair to `imm_sigma_*` (or extend `Imm` with a non-CV model) |
 | A store | Implement the `Store` protocol (`docs/timescale_schema.sql` is the starting schema) |
