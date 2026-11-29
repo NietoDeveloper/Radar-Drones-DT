@@ -9,6 +9,3 @@ phase-modulate the return around it:
 |---|---|
 | `rms_bandwidth_khz` | Spread 
 ## 3. Modelnistic seed; writes the packaged file).
-
-**Per-track evidence.** Each dwell% per-dwell
-classifier into a near-certain tr
