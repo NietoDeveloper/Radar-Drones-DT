@@ -12,14 +12,7 @@ site trial.
 but suffer more from rain attenuation. The packaged classifier assumes **X band** (10 GHz).
 
 ## 3. Sizing a radar: the range equation
-
-```
-R_max⁴ = Pt · G² · λ² · σ · G_int / ( (4π)³ · k · T · B · F · L · SNR_min )
-```bash
-sdt-radar budget --power-w 10 --gain
-```
-
-Rules of thumb it encodes: range scales with the **fourth root** of power and RCS; SNR falls
+s with the **fourth root** of power and RCS; SNR falls
 **40 dB per decade** of range; halving bandwidth buys 3 dB; coherent integration adds gain at the cost of
 dwell time. `peak_power_w` is the *effective* power over the dwell (average power for FMCW; peak × duty ×
 pulses for pulsed radars). Treat the output as a first-order estimate.
