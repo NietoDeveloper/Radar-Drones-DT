@@ -12,8 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radaiwindow.
 * **Latency budget (live, measured):** 
-| asyncio loop | UDP/TCP servers, 50 ms pipeline tick, WebSocket hub, REST, retention task | `Pipeline` guarded by an `RLock` |
-| `models.py` | Enums, `Detection` (wire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `Sensorare1 errors), TOML loader, env override |
+| asyncio loop | UDP/TCP servers, 50 mire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `Sensorare1 errors), TOML loader, env override |
 | `fusion/` | Conversion (polar / angular / geodetic), reorder buffer, batching |
 | `tracking/` | Kalman/EKF primitives, measurement linearisations, IMM, `Track`, `MultiTargetTracker` |
 | `classification/` | Micro-Doppler synthesis, features, logistic model |
