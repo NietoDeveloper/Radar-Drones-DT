@@ -10,10 +10,7 @@
 ## 5. Storage, retention, backups
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
-## 6. Capacity
- of one core. Classifying one micro-Doppler dwell costs
-≈ 0.4 ms, so 100 dwells/s ≈ 4 % of a core. These are single-machine measurements: re-measure on your
-hardware with `sdt-radar bench --targets N` and keep a safety margin.
+## 6. Capacityand keep a safety margin.
 
 ## 7. Troubleshooting
 
