@@ -9,10 +9,6 @@
    address without keys.
 ## 5. Storage, retention, backups
 
-| `serve` exits with code 2 | Non-loopback host without an API key |
-| WebSocket closes with 4401 | Wrong/missing API key |
-| High CPU | Many tentative tracks (clutter), huge `ws` fan-out, or tracks ≫ 500 |
-
 ## 8. Upgrade and compatibility
 
 The API is versioned under `/api/v1` and the WebSocket carries `protocol: 1` in `hello`. Config unknown
