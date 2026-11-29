@@ -5,8 +5,7 @@
 | Option | Command | Notes |
 |---|---|---|
 | Virtualenv | `pip install . && sdt-radar serve --config /etc/sdt-radar/radar.toml` | Simplest; runs on one core of any Linux/macOS/Windows host with Python ≥ 3.11 |
-| systemd | unit below | Restarts on failure, journald logs |
-| Docker | `docker build -t sdt-drone-radar .` then `docker run -e SDT_RADAR_API_KEY=… -p 8080:8080 -p 9100:9100/
+| systemd | unit below | Restarts on failure, journald logs |-p 9100:9100/
    address without keys.
 ## 5. Storage, retention, backups
 
