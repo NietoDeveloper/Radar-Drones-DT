@@ -18,8 +18,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
      its noise for Doppler-aided updates.
    * Angular: `z = [azimuth, elevation]` in radians, `R = diag(σ_az², σ_el²)`, plus sensor position.
    * Geodetic: WGS-84 → ENU, diagonal covariance from `sigma_h_m` / `sigma_v_m`.
-4. **Re-ordering (`fusion/reorder.py`).** Heap by measurement time; release everything older than
-   `now − 0.2 s`; overflow sheds the *oldest* data (`buffer_dropped`). Released data is batched per
+4. **Re-ordering (`fusion/reorder.py`).** Heap by measurement time; release everything oldbatched per
    `(sensor, time bucket 0.25 s)`.
 5. **Tracking (`tracking/`).** §3.
 6. **Classification.** Each matched measurement carrying a micro-Doppler dwell updates the track's
