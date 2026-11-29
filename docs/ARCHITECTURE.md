@@ -14,9 +14,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
   across the scan) before the update.
 * Mixed-sensor or mixed-geometry batches are split and processed per `(sensor, geometry)` in time 
-| Transition | Rule (defaults) |
-|---|---|
-| tentative → confirmed | ≥ **5** hits within 12 s **and** speed estimate ≤ 50 m/s |
+| Transition | Rule (defaults) |thin 12 s **and** speed estimate ≤ 50 m/s |
 | tentative → deleted | no hit for 4 s |
 | confirmed → coasting | no hit for 2 s |
 | coasting → confirmed | a position hit gates in |
