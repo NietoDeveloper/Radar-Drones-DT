@@ -13,9 +13,7 @@ phase-modulate the return around it:
 **Per-track evidence.** Each dwell% per-dwell
 classifier into a near-certain tr
 ## 4. Measured performance (synthetic, **91 %** |
-| Drone recall / bird recall / clutter recall | 9
-| Track level, perimeter scenario (8 seeds) | 100 % class accuracy on classified matched tracks, 0 drone↔bird confusions |
-| Accuracy by SNR band (4–10 / 10–16 / 16–25 dB) | ≈ 90 % / 95 % / 96 % |
+| Drone recall / bird recall / clutter recall | ≈ 90 % / 95 % / 96 % |
 
 ## 5. What this does NOT prove
 
