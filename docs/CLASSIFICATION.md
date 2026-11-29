@@ -14,11 +14,7 @@ phase-modulate the return around it:
 classifier into a near-certain tr
 ## 4. Measured performance (synthetic, **91 %** |
 | Drone recall / bird recall / clutter recall | ≈ 90 % / 95 % / 96 % |
-
-## 5. What this does NOT prove
-l
-radars add range-cell leakage, site (drone flights with known models; bird-rich periods; rain/clutter).
-2. Export them in the same shape (`complex64` slow-time samples + PRF) and extend `make_dataset` or
+pe (`complex64` slow-time samples + PRF) and extend `make_dataset` or
    write your own loader.
 3. Retrain; evaluate on held-out *sites/days*, not only held-out samples.
 4. Optional: replace the model with a CNN on spectrograms or range-Doppler maps. Implement
