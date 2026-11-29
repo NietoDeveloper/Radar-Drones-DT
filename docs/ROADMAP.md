@@ -10,9 +10,7 @@ lockout and rate limits, WebSocket tickets, signed ingest with replay protection
 hardening headers; Prometheus, structured logs, retention, signed webhooks, edge forwarderh HTTPS.
 
 ## v2.1 — real data and stor
-* Recorded-data tooling: label dwells, retrain the classifier, evaluate on held-out sites/days.
-* TimescaleDB / PostgreSQL `Store` (schema in `docs/timescale_schema.sql`) with its own CI against a real server.
-* Hot reload of API keys; key expiry; per-key rate limits.
+* Recorded-data tooling: label dwells, rr-key rate limits.
 * mTLS option for edge → hub links. IMM; adaptive process noise per class (birds vs drones).
 * Adaptive per-measurement covariance from SNR; association with class and RCS likelihoods.
 * Track-to-track fusion for sensors that only expose their own tracks.
