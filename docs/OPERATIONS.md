@@ -14,8 +14,7 @@
 
 `GET /metrics` (viewer key, or no key if `api.metrics_public`) serves the standard text format:
 `sdt_tracks{status}`, `sdt_detections_received_total`, `sdt_detections_rejected_total{reason}`,
-`sdt_tracker_events_total{event}`, `sdt_ingest_latency_ms{quantile}`, `sdt_step_ms{quantile}`,
-`sdt_reorder_buffer_items`, `sdt_sensor_last_seen_age_seconds{sensor}`, `sdt_ws_clients`, `sdt_webhook_total{outcome}`,
+`sdt_tracker_events_total{event}`, `sdtcome}`,
 `sdt_audit_suppressed_total`, `sdt_uptime_seconds`.
 
 ```yaml
