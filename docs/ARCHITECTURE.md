@@ -14,7 +14,6 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | Decision | Reason / measurement |
 |---|---|llowing tentative/coasting tracks produced false confirmations and ghosts |
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
-| Drop tracks > 70 m/s; merge by 6-D χ² | Ghost tracks fed by neighbouring plots had 85 m/s "velocities" ew + cache stop replays |
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
 | Hash-chained audit log | Tamper evidence without external infrastructure |
 | Drop-oldest back-pressure | A slow consumer must never stall tracking |
