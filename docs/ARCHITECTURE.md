@@ -11,5 +11,3 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | `logsetup.py` | Text/JSON logging wits
 | Decision | Reason / measurement |
 |---|---|llowing tentative/coasting tracks produced false confirmations and ghosts |
-| 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
-| Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
