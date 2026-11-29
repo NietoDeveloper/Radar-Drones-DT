@@ -6,7 +6,3 @@ systems report micro-drone detection at roughly 2–10 km; always confirm with a
 site trial.
 
 ## 1. Sensor types
-
-| Type | Typical range | Strengths | Weaknesses | Best for |
-|---|---|---|---|---|
-acoustic) and SDR hardware (
