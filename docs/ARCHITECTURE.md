@@ -12,10 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings are
     counted (`angular_unmatched`); a bearing can never *start* a track.
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
-  across the scan) before the update.
-| tentative → deleted | no hit for 4 s |
-| confirmed → coasting | no hit for 2 s |
-| coasting → confirmed | a position hit gates in |
+  across the scan) before the update.it gates in |
 | coasting / confirmed → deleted | no hit for 8 s, **or** speed estimate > 70 m/s (kinematically impossible) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
 
