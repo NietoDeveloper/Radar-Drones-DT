@@ -12,10 +12,7 @@ site trial.
 | **FMCW** (frequency-modulated continuous wave) | 0.5 – 3 km | No near-range blind zone, compact, lo
 | **Remote ID receiver** | ~1 – 3 km | Ideco
 
-## 2. Bands
-
-**X (8–12 GHz)** or **Ku (12–18 GHz)** give a good range/resolution balance for targets of RCS ≈ 0.01 m²
-(DJI-class). Higher bands improve resolution and micro-Doppler visibility (Doppler shift ∝ frequency)
+## 2. Bandst ∝ frequency)
 but suffer more from rain attenuation. The packaged classifier assumes **X band** (10 GHz).
 
 ## 3. Sizing a radar: the range equation
