@@ -3,12 +3,7 @@
 ## 1. Goals and non-goals
 
 **Goals:** ingest detections from heterogeneous sensors; keep one coherent picture of every airborne
-target (tracks); tell drones from birds; alert on protected zones; record everything; serve a real-time UI
-with < 500 ms display latency; scale to hundreds of simultaneous tracks; resist spoofing, flooding and
-unauthorised access; be testable without hardware.
-
-
-## 2. Data flow
+target (tracks); tell drones from birds; alert on protected zones; record everything; serve a r
 
 ```
 sensor ─► [edge forwarder: sign · batch · HTTPS] ─┐
