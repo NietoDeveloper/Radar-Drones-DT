@@ -4,5 +4,3 @@ Delivered work is recorded in [CHANGELOG.md](../CHANGELOG.md). This plan is orde
 features second; it is a plan, not a commitment.
 
 ## v2.0 — delivered
-
-IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion; hashed API MM; ada
