@@ -12,10 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 and exposed as the moment-matched fusion.
 
 ### 3.1 Interacting Multiple Model (`tracking/imm.py`)
-
-Two constant-velocity models differ only in manoeuvre noise: *quiet* (σ_a = 1.5 m/s² horizontal, 1.0
-vertical) and *manoeuvre* (8.0 / 4.0). Each cycle: **mix** the model states by their transition
-probabilities → **predict** each model → **update** each with the measurement → re-weight by the measurement
+→ **update** each with the measurement → re-weight by the measurement
 likelihood → **combine**. A single process-noise setting forces a trade-off (tight gates lose turning
 targets, loose ones add noise); the IMM gets both.
 
