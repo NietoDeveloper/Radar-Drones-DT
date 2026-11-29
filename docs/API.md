@@ -15,9 +15,6 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 | 429 | per-IP rate limit, or temporary lockout after repeated failures (`Retry-After` header) |
 | 413 | request body larger than `api.max_body_bytes` |
 esponse carries `X-Request-ID` (send your own, 8–64 chars `[A-Za-z0-9-]`, to
-correlate logs) and hardening headers. See [SECURITY.md](SECURITY.md). Examples below are illustrative values.
-
-## 1. Track object (`TrackOut`)
 
 ```json
 {
