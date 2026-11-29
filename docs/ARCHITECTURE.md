@@ -7,8 +7,6 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 with < 500 ms display latency; scale to hundreds of simultaneous tracks; resist spoofing, flooding and
 unauthorised access; be testable without hardware.
 
-**Non-goals:** radar signal processing (range-Doppler, CFAR — the radar/SDK does that and emits plots), the
-frontend, effectors/countermeasures, vendor-specific drivers.
 
 ## 2. Data flow
 
