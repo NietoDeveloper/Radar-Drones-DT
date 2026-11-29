@@ -8,8 +8,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 ```
 sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
-   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh reference time (`einsum`).
-* Position batches: Euclidean coarse gate, then *never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings
+   * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion modh refere
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radaiwindow.
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 mire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `Sensorare1 errors), TOML loader, env override |
