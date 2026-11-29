@@ -10,10 +10,7 @@
 Restart=on-failure
 
 [Install]
-WantedBy=multi-user.target
-```
-
-Ports: **8080** API + WebSocket, **9100/udp** and **9101/tcp** detection ingest (all configurable).
+WantedBy=multi-user.targetable).
 
 ## 2. Security
 
