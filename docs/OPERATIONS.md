@@ -15,8 +15,7 @@ WantedBy=multi-user.targetable).
 ## 2. Security
 
 The full model, role matrix and hardening checklist are in [SECURITY.md](SECURITY.md). Operational minimum:
-
-1. `sdt-radar keygen --role viewer|operator|admin --id <name>` per client; store tokens in a secret manager;
+ager;
    put only the printed `[[api.keys]]` record (a hash) in the config. The CLI refuses to bind a non-loopback
    address without keys.
 2. TLS: `--tls-cert/--tls-key` or a reverse proxy. Behind a proxy set `api.trust_proxy_headers = true` (and only then).
