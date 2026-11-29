@@ -15,7 +15,7 @@ The full model, role matrix and hardening loopback
 5. Back up `data/audit.jsonl`, run `sdt-radar audit-verify` on a schedule, and anchor `GET /api/v1/audit/head`.
 
 ## 3. Monitoringer / registration / firewall | attempt | Check the sensor secret; investigate the source IP; tighten the firewall |f legitimate; otherwise block |
-| `counters.stale_measurements` rising | A sensor clock is behind or its path is reordering heavily | Check NTP; raise `fusion.reorder_window_s` |
+| `counters.stale_measurements` rising | Aensor clock is behind or its path is reordering heavily | Check NTP; raise `fusion.reorder_window_s` |
 | `buffer_dropped > 0` | Backlog beyond `ingest.queue_size` | Find the flood; check CPU |
 | `latency_ms.p99` > 400 | Pipeline or event loop saturated, or a sensor clock ahead | Check `step_ms`, CPU, clock skew |
 | `step_ms.p99` approaching the scan period | Too many tracks per core | Reduce load / raise gate efficiency / scale out (roadmap) |
