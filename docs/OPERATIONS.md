@@ -12,9 +12,7 @@ The full model, role matrix and hardening loopback
    address without keys.
 2. TLS: `--tls-cert/--tls-key` or a reverse p and 9101/tcp.
 4. Keep NTP/PTP healthy on every host: signature verification depends on a ±30 s clock window.
-5. Back up `data/audit.jsonl`, run `sdt-radar audit-verify` on a schedule, and anchor `GET /api/v1/audit/head`.
-
-## 3. Monitoringer / registration irewall | attempt | Check the sensor secret; investigate the source IP; tighten the firewall |f legitimate; otherwise block |
+5. Back up `data/audit.jsonl`, run `sdt-radar audit-verify` on a schedule, and anchor `GET /api/v1/audit/ tighten the firewall |f legitimate; otherwise block |
 | `counters.stale_measurements` rising | Aensor clock is behind or its path is reordering heavily | Check NTP; raise `fusion.reorder_window_s` |
 | `buffer_dropped > 0` | Backlog beyond `ingest.queue_size` | Find the flood; check CPU |
 | `latency_ms.p99` > 400 | Pipeline or event loop saturated, or a sensor clock ahead | Check `step_ms`, CPU, clock skew |
