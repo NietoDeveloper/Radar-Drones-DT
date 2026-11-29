@@ -11,10 +11,6 @@
 `GET /health` is for load balancers (always open).
 
 ### 3.1 Prometheus
-
-`GET /metrics` (viewer key, or no key if `api.metrics_public`) serves the standard text format
-scrape_configs:
-  - job_name: sdt-radar
     scheme: https
     tls_config: { ca_file: /etc/prometheus/radar-ca.pem }
     authorization: { type: Bearer, creden
