@@ -19,9 +19,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
 ```
 
 ### Stage by stage
-
-1. **Ingest guard (`Pipeline.ingest_raw`).** Untrusted input only. Order (cheapest and most
-   security-relevant first): parse → per-sensor token bucket → HMAC signature (sensors with a secret, or all
+s with a secret, or all
    when `require_signatures`) → timestamp within the clock-skew window → replay cache → schema validation.
    Every rejection has its own counter; signature failures and replays are written to the audit log.
    In-process callers (`Pipeline.ingest`, simulator, replay) are trusted and skip the guard.
