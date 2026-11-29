@@ -9,9 +9,6 @@
    address without keys.
 ## 5. Storage, retention, backups
 
-| Symptom | Check |
-|---|---|ntion / `north_offset_ps |
-| Everything is ~seconds late | A sensor clock is ahead; compare `t` with server time |
 | `serve` exits with code 2 | Non-loopback host without an API key |
 | WebSocket closes with 4401 | Wrong/missing API key |
 | High CPU | Many tentative tracks (clutter), huge `ws` fan-out, or tracks ≫ 500 |
