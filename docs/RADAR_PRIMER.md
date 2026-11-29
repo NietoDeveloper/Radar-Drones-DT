@@ -9,10 +9,6 @@ site trial.
 
 | Type | Typical range | Strengths | Weaknesses | Best for |
 |---|---|---|---|---|
-| **FMCW** (frequency-modulated continuous wave) | 0.5 – 3 km | No near-range blind zone, compact, lo
-| **Remote ID receiver** | ~1 – 3 km | Ideco
-
-## 2. Bandst ∝ frequency)
 but suffer more from rain attenuation. The packaged classifier assumes **X band** (10 GHz).
 
 ## 3. Sizing a radar: the range equation
