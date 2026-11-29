@@ -8,12 +8,7 @@
 | systemd | unit below | Restarts on failure, journald logs |
 | Docker | `docker build -t sdt-drone-radar .` then `docker run -e SDT_RADAR_API_KEY=… -p 8080:8080 -p 9100:9100/
    address without keys.
-`GET /health` is for load balancers (always open).
-
-### 3.1 Prometheus
-    scheme: https
-    tls_config: { ca_file: /etc/prometheus/ract per line with `request_id` (the `X-Request-ID` of the
-request, echoed in the response) so a client report can be traced through the logs.
+`GET /health` is for load balancers (ent report can be traced through the logs.
 
 ### 3.3 Webhooks
 
