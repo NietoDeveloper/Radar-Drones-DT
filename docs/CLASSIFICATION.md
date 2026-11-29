@@ -13,8 +13,7 @@ phase-modulate the return around it:
 ## 3. Modelnistic seed; writes the packaged file).
 
 **Per-track evidence.** Each dwell% per-dwell
-classifier into a near-certain track-level label (tested: 6 dwells at 10 dB SNR → bird with > 0.9).
-
+classifier into a near-certain tr
 ## 4. Measured performance (synthetic, **91 %** |
 | Drone recall / bird recall / clutter recall | 9
 | Track level, perimeter scenario (8 seeds) | 100 % class accuracy on classified matched tracks, 0 drone↔bird confusions |
