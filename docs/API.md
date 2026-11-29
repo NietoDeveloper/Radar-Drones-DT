@@ -14,14 +14,6 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 | `status` | `tentative` (hidden unless requested), `confirmed`, `coasting` (no recent hit; position extrapolated), `lost` (archive only) |
 | `target_class` | `drone`, `bird`, `clutter`, or `unknown` (no/insufficient micro-Doppler evidence) |
 | `class_confidence` | Posterior probability of `target_class` (0 when unknown) |
-| `confidence` | Heuristic existence score 0–1; **not** a calibrated probability |
-| `lat/lon/alt_m` | Live snapshots extrapolate position to "now" for up to `max_coast_s`; archived records use the last update |
-| `position_sigma_m` | 1-σ position uncertainty (filter covariance) — render as an uncertainty circle |
-| `sensors` | Sensors that contributed at least once |
-
-## 2. Track history point (`TrackPoint`)
-
-`t, lat, lon, alt_m, vel_e_mps, vel_n_mps, vel_u_mps, speed_mps, heading_deg, position_sigma_m, confidence, sensors[]`
 — one point per second per confirmed track by default (`storage.point_interval_s`).
 
 ## 3. Alert object (`AlertOut`)
