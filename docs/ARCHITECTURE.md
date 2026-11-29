@@ -12,10 +12,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | `forwarder.py` | Edge-node collector/forwarder |
 | `logsetup.py` | Text/JSON logging wits
 | Decision | Reason / measurement |
-|---|---|
-| ENU + covariance as the only tracker input | One tracker for radar, Remote ID, RF, EO/IR |
-| Deterministic synchronous core | Replay, simulation, 
-| Bearings refine confirmed tracks only | Allowing tentative/coasting tracks produced false confirmations and ghosts |
+|---|---|llowing tentative/coasting tracks produced false confirmations and ghosts |
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
 | Drop tracks > 70 m/s; merge by 6-D χ² | Ghost tracks fed by neighbouring plots had 85 m/s "velocities" ew + cache stop replays |
 | Hashed API keys, roles, lockout, WS tickets | No plaintext secrets at rest; least privilege; no keys in URLs |
