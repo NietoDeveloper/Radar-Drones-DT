@@ -10,8 +10,7 @@
 ## 5. Storage, retention, backups
 
 * **SQLite file** at `storage.path` (WAL: `-wal` and `-shm` side files are normal). Writes are batched
-  every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`
-* **Raw log:** `storage.recorder_path` grows without bound; rotate with `logrotate` (`copytrun are persisted and reloaded at startup (zones in the config file are
+  every 200 ms; a clean shutdown drains thqueue and archives live tracks as `lost`ile are
   upserted too).
 
 ## 6. Capacity
