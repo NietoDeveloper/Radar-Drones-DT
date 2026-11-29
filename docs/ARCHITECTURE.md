@@ -7,11 +7,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 
 ```
 sensor ─► [edge forwarder: sign · batch · HTTPS] ─┐
-sensor ─► UDP / TCP / HTTP ───────────────────────┤
-                                                  ▼
-   INGEST GUARD  parse → rate limit → signature → skew → replay → schema          (security/, pipeline.ingest_raw)
-        │
-        ▼cks ◄── MultiTargetTracker (IMM · Doppler · bearing-only) ◄──┘
+sensor ─► UDP / TCP / HTTP ───────────────────
       │            ▲              │ ▲
       │            │              │ └── classifier posterior per track (micro-Doppler dwell)
       ▼            │              ▼
