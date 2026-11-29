@@ -13,9 +13,7 @@ IMM tracker, Doppler-aided updates, bearing-only (EO/IR / acoustic / DF) fusion;
 ## v3.0 — scale and advanced sensing
 
 * Horizontal scaling: partitioned tracking by sector, multi-node fusion hub for distributed SDR nodes.
-* CNN classifiers over range-Doppler and spectrograms (ONNX runtime), per-band models, drift monitoring.
-* Passive-radar (DVB-T/4G/5G) and RF-fingerprint processing chains feeding position fixes.
-* PTZ cueing API (slew-to-track for EO/IR confirmation); evidence export for incident report
+* CNN classifiers over range-Doppler a
 ## Cross-cutting
 
 * Every behaviour change ships with a scenario test and updated measurements in the README.
