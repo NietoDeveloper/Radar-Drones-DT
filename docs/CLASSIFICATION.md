@@ -6,13 +6,6 @@ A target moving radially at `v` shifts the carrier by `f_d = 2v/λ` (the **body 
 phase-modulate the return around it:
 
 * **Multirotor:** 4–8 rotors × 2–3 blades spinning at 3 000–9 000 rpm. Blade tips move at tens of m/s
-  **strongly time-varying** (flap cycle, glide phases).
-* **Clutter** (rain, foliage): Gaussian-shaped, noise-like spectrum without a rigid body line.
-
-`classification/microdoppler.py` synthesises all three from these models (random rotor count, blade
-count, rpm, radius, projection, flap rate, amplitude, glide envelope, SNR, radial velocity, PRF) so the
-pipeline can be trained and tested without hardware and so every assumption is explicit.
-
 ## 2. Features (`md_features`)
 
 STFT (128-sample Hann window, 75 % overlap) → power spectrogram, re-centred on the dominant (body) line.
