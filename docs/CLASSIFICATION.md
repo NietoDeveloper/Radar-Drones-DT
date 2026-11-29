@@ -10,10 +10,7 @@ phase-modulate the return around it:
 | Feature | Intuition |
 |---|---|
 | `rms_bandwidth_khz` | Spread 
-## 3. Model
-
-Standardised features + squared terms → multinomial logistic regression (numpy at inference, s
-Retrain: `sdt-radar train-classifier` (deterministic seed; writes the packaged file).
+## 3. Modelnistic seed; writes the packaged file).
 
 **Per-track evidence.** Each dwell% per-dwell
 classifier into a near-certain track-level label (tested: 6 dwells at 10 dB SNR → bird with > 0.9).
