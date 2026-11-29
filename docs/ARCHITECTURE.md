@@ -11,11 +11,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
    * Angular: `z = [azimuth, elevatoldbatcm/s) with covariance `P`, held **per motion model** by an IMM
 and exposed as the moment-matched fusion.
 
-### 3.1 Interacting Multiple Model (`tracking/imm.py`)
-→ **update** each with the measurement → re-weight by the measurement
-likelihood → **combine**. A single process-no
-but using it made tracks overconfident in velocity: ID switches rose from 4 to 24 per run in the ablation.
-1.5 m/s absorbs target acceleration over the dwell and rotating-radar time skew.
+### 3.1 Interacting Multiple Model (`trac
 
 ### 3.3 Association
 
