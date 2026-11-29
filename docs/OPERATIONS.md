@@ -12,9 +12,7 @@ The full model, role matrix and hardening loopback
    address without keys.
 2. TLS: `--tls-cert/--tls-key` or a reverse p and 9101/tcp.
 4. Keep NTP/PTP healthy on every host: signature verification depends on a ±30 s clock window.t-verify` on a schedule, and anchor `GET /apte effici
-| `sensors[*].last_rx` stale (`/api/v1/sensors` `last_seen_age_s`) | Sensor or network down | Check the sensor |
-| `ws.dropped` rising | Slow WebSocket clients | Fix the client / network |
-| `counters.step_errors` > 0 | An unexpected exception in a pipeline step (logged) | Read the server log |
+| `sensors[*].last_rx` stale (`/api/v1/sensors
 
 `GET /health` is for load balancers (always open).
 
