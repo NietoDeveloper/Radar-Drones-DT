@@ -11,10 +11,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
                                                   ▼
    INGEST GUARD  parse → rate limit → signature → skew → replay → schema          (security/, pipeline.ingest_raw)
         │
-        ▼
-   Detection (wire) ─► Measurement (ENU + covariance; polar | angular | geodetic) ─► ReorBuffer ─► batches
-                                                                                              │
-   alerts ◄── AlertEngine ◄── tracks ◄── MultiTargetTracker (IMM · Doppler · bearing-only) ◄──┘
+        ▼cks ◄── MultiTargetTracker (IMM · Doppler · bearing-only) ◄──┘
       │            ▲              │ ▲
       │            │              │ └── classifier posterior per track (micro-Doppler dwell)
       ▼            │              ▼
