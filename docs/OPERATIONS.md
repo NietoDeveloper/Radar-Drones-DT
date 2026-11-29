@@ -10,10 +10,6 @@
 
 ```ini
 # /etc/systemd/system/sdt-radar.service   (illustrative, untested)
-[Unit]
-Description=SoftwareDT drone radar backend
-After=network-online.target
-[Service]
 User=radar
 Environment=SDT_RADAR_API_KEY=change-me
 ExecStart=/opt/sdt-radar/venv/bin/sdt-radar serve --config /etc/sdt-radar/radar.toml
