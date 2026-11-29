@@ -11,12 +11,7 @@ Course/heading: degrees clockwise from true North, 0 ≤ h < 360.
 ```json
 {
   "track_id": "c0a2bba78b6e", "seq": 1, "status": "confirmed",
-  "target_class": "drone", "class_confidence": 1.0, "confidence": 0.963,
-  "lat": 4.703, "lon": -74.073, "alt_m": 2698.853,
-  "east_m": -65.924, "north_m": -911.266, "up_m": 98.788,
-  "vel_e_mps": 0.038, "vel_n_mps": 18.932, "vel_u_mps": 0.36,
-  "speed_mps": 18.935, "heading_deg": 0.115, "climb_mps": 0.36,
-  "rcs_dbsm": -22.264, "position_sigma_m": 3.66,
+  "target_class": "drone", "class_confidence": 1.0, "confidence": 0.963,,
   "sensors": ["aesa-1", "fmcw-1", "rid-1"],
   "first_seen": 1795000000.0, "last_seen": 1795000059.511, "age_s": 60.0, "hits": 228
 }
