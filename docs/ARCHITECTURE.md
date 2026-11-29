@@ -13,12 +13,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radait for 8 s,) |
 | duplicate merge | 6-D χ² of the state difference < 16.8, or < 15 m & 5 m/s; older track survives |
 to the established track; two well-known crossing targets do not.ed sensors, enforced by the skew window.
-* **Latency budget (live, measured):** reorde
-
-## 5. Concurrency
-
-| Context | Does | Shares |
-|---|---|---|
+* **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 ms pipeline tick, WebSocket hub, REST, retention task | `Pipeline` guarded by an `RLock` |
 | SQLite writer thread | queue → `executemany` → commit every 200 ms | `SimpleQueue` |
 | Webhook thread | bounded queue → signed POST with retry/back-off | queue only |
