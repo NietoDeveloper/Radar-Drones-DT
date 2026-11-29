@@ -9,9 +9,7 @@ target (tracks); tell drones from birds; alert on protected zones; record everyt
 sensor ─► [edge forwarder: sign · batch · HTTPS] ─┐
 sensor ─► UDP / TCP / HTTP ───────────────────
       │            ▲              │ ▲
-      │            │              │ └── classifier posterior per track (micro-Doppler dwell)
-      ▼            │              ▼
-  Store · WS · webhooks     Store · REST ·
+      │            │              │ └── c ·
    when `require_signatures`) → timestamp wture geometry: *polar* (range/azimuth/elevation),to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
      (grows with range, anisotropic); keeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
