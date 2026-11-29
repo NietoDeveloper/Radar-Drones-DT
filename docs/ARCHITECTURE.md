@@ -14,9 +14,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | Decision | Reason / measurement |
 |---|---|
 | ENU + covariance as the only tracker input | One tracker for radar, Remote ID, RF, EO/IR |
-| Deterministic synchronous core | Replay, simulation, tests and live share code; bit-identical replays |
-| IMM (quiet + manoeuvre) | 8-seed ablation: horizontal RMSE 10.2 → 7.7 m with Doppler, fewer false tracks |
-| Doppler σ = 1.5 m/s, not 0.3 | σ = 0.5 raised ID switches 4 → 24 (over-confident velocity); 1.5 fixed it and still improved RMSE |
+| Deterministic synchronous core | Replay, simulation, 
 | Bearings refine confirmed tracks only | Allowing tentative/coasting tracks produced false confirmations and ghosts |
 | 5 hits to confirm | 4-seed test: false tracks 3.5 → 1.0 per run, accuracy unchanged |
 | Drop tracks > 70 m/s; merge by 6-D χ² | Ghost tracks fed by neighbouring plots had 85 m/s "velocities" and never merged |
