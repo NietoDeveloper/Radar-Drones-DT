@@ -18,10 +18,6 @@ The full model, role matrix and hardening loopback
 
 ## 3. Monitoring
 
-`GET /api/v1/metrics` (JSON). Alert on:
-
-| Signal | Meaning | Action |
-|---|---|---|
 | `counters.rejected_invalid / rejected_sensor / rejected_malformed` rising | Adapter bug, wrong sensor id, garbage on the port | Fix adapter / registration / firewall |
 | `rejected_bad_signature`, `rejected_replay`, `rejected_unsigned` > 0 (also in the audit log) | Wrong secret, captured traffic being replayed, spoofing attempt | Check the sensor secret; investigate the source IP; tighten the firewall |
 | `rejected_skew` rising | A signed sensor's clock is off by > 30 s | Fix NTP/PTP on that sensor |
