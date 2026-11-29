@@ -15,7 +15,6 @@ sensor ─► UDP / TCP / HTTP ────────────────�
    when `require_signatures`) → timestamp within the clock-skew window → replay cache → schema validation.
    Every rejection has its own counter; signature geometry: *polar* (range/azimuth/elevation),
    *angular* (azimuth/elevation only — EO/IR, acoustic and RF direction finders) or *geodetic*
-   (lat/lon/alt). Finite numbers, ranges, plausible time, no unknown fields.
 3. **Conversion (`fusion/measurement.py`).**
    * Polar: sensor ENU position + `polar_to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
      (grows with range, anisotropic); keeps the sensor position and, if present, the radial velocity with
