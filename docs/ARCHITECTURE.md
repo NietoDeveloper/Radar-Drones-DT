@@ -15,11 +15,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 | `api/` | FastAPI app (RBAC), ASGI guards (headers, body limit, request id), WebSocket hub, Prometheus |
 | `notify.py` | Signed webhooks |
 | `forwarder.py` | Edge-node collector/forwarder |
-| `logsetup.py` | Text/JSON logging with request ids |
-| `sim/`, `radar/`, `bench.py` | Simulator + scoring, range equation, benchmark |
-
-## 7. Key decisions and the evidence behind them
-
+| `logsetup.py` | Text/JSON logging wits
 | Decision | Reason / measurement |
 |---|---|
 | ENU + covariance as the only tracker input | One tracker for radar, Remote ID, RF, EO/IR |
