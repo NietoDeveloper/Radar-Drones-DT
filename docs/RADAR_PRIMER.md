@@ -13,9 +13,7 @@ but suffer more from rain attenuation. The packaged classifier assumes **X band*
 
 ## 4. Requirements and where each is addressed
 
-| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirat the WebSocket, record raw detections (`storage.recorder_path`).
-4. Replay recordings (`sdt-radar replay`) to tune tracker gates and alert zones without flying.
-5. Collect labelled micro-Doppler dwells (drone / bird / clutter) and retrain the classifier.
+| Update rate ≤ 1–3 s | Radar scan rate + software | Pipeline handles 0.5–2 s scans (measnfirat the 
 6. Add Remote ID / RF / EO-IR sources as position fixes; verify fusion improves accuracy on your site.
 7. Move storage to TimescaleDB if retention/analytics require it (`docs/timescale_schema.sql`).
 
