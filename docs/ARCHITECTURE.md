@@ -13,11 +13,6 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radaiwindow.
 * **Latency budget (live, measured):** 
 | asyncio loop | UDP/TCP servers, 50 ms pipeline tick, WebSocket hub, REST, retention task | `Pipeline` guarded by an `RLock` |
-| SQLite writer thread | queue → `executemany` → commit every 200 ms | `SimpleQueue` |
-| Webhook thread | bounded queue → sign
-
-| Module | Responsibility |
-|---|---|
 | `models.py` | Enums, `Detection` (wire), `Measurement`, `ClassPosterior`, API outputs, `Zone`, `SensorConfig` |
 | `geo.py` | WGS-84 ↔ ENU, polar ↔ ENU with covariance |
 | `config.py` | Typed settings (unknown keys are errors), TOML loader, env override |
