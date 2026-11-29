@@ -9,10 +9,6 @@
 | Docker | `docker build -t sdt-drone-radar .` then `docker run -e SDT_RADAR_API_KEY=… -p 8080:8080 -p 9100:9100/udp -p 9101:9101 -v radar-data:/data …` | Dockerfile provided; **not built in the authoring environmenar serve --config /etc/sdt-radar/radar.toml
 Restart=on-failure
 
-[Install]
-WantedBy=multi-user.targetable).
-
-## 2. Security
 
 The full model, role matrix and hardening loopback
    address without keys.
