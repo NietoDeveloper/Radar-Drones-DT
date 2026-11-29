@@ -17,11 +17,7 @@ scrape_configs:
   - job_name: sdt-radar
     scheme: https
     tls_config: { ca_file: /etc/prometheus/radar-ca.pem }
-    authorization: { type: Bearer, credentials_file: /etc/prometheus/radar-key }   # see note
-    static_configs: [{ targets: ["radar-hub:8443"] }]
-```
-Note: the API reads the `X-API-Key` header; Prometheus sends custom headers via `http_headers`
-(Prometheus ≥ 2.50) or through a small proxy. Use a **viewer** key.
+    authorization: { type: Bearer, creden
 
 Useful alert rules: `increase(sdt_detections_rejected_total{reason=~"bad_signature|replay"}[5m]) > 0`,
 `sdt_sensor_last_seen_age_seconds > 30`, `sdt_ingest_latency_ms{quantile="0.99"} > 400`.
