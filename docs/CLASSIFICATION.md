@@ -21,6 +21,4 @@ pe (`complex64` slow-time samples + PRF) and extend `make_dataset` or
 5. Keep per-band models: the packaged one assumes X band (λ = 3 cm).
 
 ## 6.1 Limits to respect
-
-Minimum dwell is 256 samples (shorter payloads are counted as `classifier_rejected`). Feature units are
 Hz-based, so training should cover the PRFs you will use (10 240 and 16 384 Hz are covered).
