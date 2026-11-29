@@ -13,9 +13,7 @@ sensor ─► [edge forwarder: sign · batchkeeps the sensor position and, if pr
   `d² < 21.1`; Hungarian assignment in two stages (confirmed/coasting first, then tentative).
 * **Bearing-only batches:** gate in angle space (`d²` with the 2×2 predicted angular covariance + R, closed
   form, χ² 13.8), Hungarian assignment; matched bearings update the track through the EKF.
-  * They **refine only `confirmed` tracks** and **never** change existence evidence (`hits`,
-    `last_hit_t`, status). A line of sight crosses many clutter points (it would confirm false tracks), and
-    it cannot fix range (it would keep a ghost alive on the wrong point of the ray). Unmatched bearings are
+  * They **refine only `confirmed` tracks** and **never** change existence evidence (`hits`eep a ghost alive on the wrong point of the ray). Unmatched bearings are
     counted (`angular_unmatched`); a bearing can never *start* a track.
 * Each matched track is propagated to **its own measurement's timestamp** (rotating radars time-stamp plots
   across the scan) before the update.
