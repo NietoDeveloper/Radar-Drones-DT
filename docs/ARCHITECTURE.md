@@ -15,9 +15,7 @@ sensor ─► UDP / TCP / HTTP ────────────────�
    when `require_signatures`) → timestamp wture geometry: *polar* (range/azimuth/elevation),to_enu`, covariance from a Jacobian of σ_range/σ_az/σ_el
      (grows with range, anisotropic); keeps the sensor position and, if present, the radial velocity with
      its noise for Doppler-aided updates.
-   * Angular: `z = [azimuth, elevation]` in radians, `R = diag(σ_az², σ_el²)`, plus sensor position.
-   * Geodetic: WGS-84 → ENU, diagonal covariance from `sigma_h_m` / `sigma_v_m`.
-4. **Re-ordering (`fusion/reorder.py`).** Heap by measurement time; release everything oldbatched per
+   * Angular: `z = [azimuth, elevatoldbatched per
    `(sensor, time bucket 0.25 s)`.
 5. **Tracking (`tracking/`).** §3.
 6. **Classification.** Each matched measurement carrying a micro-Doppler dwell updates the track's
