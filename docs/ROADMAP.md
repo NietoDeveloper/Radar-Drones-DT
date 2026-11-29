@@ -13,11 +13,7 @@ hardening headers; Prometheus, structured logs, retention, signed webhooks, edge
 * Recorded-data tooling: label dwells, retrain the classifier, evaluate on held-out sites/days.
 * TimescaleDB / PostgreSQL `Store` (schema in `docs/timescale_schema.sql`) with its own CI against a real server.
 * Hot reload of API keys; key expiry; per-key rate limits.
-* mTLS option for edge → hub links.
-
-## v2.2 — tracking depth
-
-* Coordinated-turn (non-linear) model inside the IMM; adaptive process noise per class (birds vs drones).
+* mTLS option for edge → hub links. IMM; adaptive process noise per class (birds vs drones).
 * Adaptive per-measurement covariance from SNR; association with class and RCS likelihoods.
 * Track-to-track fusion for sensors that only expose their own tracks.
 * Calibrated existence probability (replace the heuristic `confidence`).
