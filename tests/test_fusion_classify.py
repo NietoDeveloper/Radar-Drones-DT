@@ -1,5 +1,1 @@
 import numpy as np
-import pytest
-
-from sdt_radar.classification import MicroDopplerClassifier, load_default_classifier, md_features, synth_bird, synth_multirotor
-from 
