@@ -13,12 +13,6 @@ def env(tmp_path):
                                 ingest={"u
 def test_rbac_matrix(env):
     make, h, s, _ = env
-    with make() as c:
-        det = [polar_det(s, np.
-        rank = {"viewer": 1, "operator": 2, "admin": 3}
-        for method, path, bodyank[need]:
-                    assert r.status_code in (200, 201, 204, 404), (method, path, role, r.status_code, r.text)  # 404 = authorised, zone already deleted
-                else:
                     assert r.status_code 
     with make(lockout_failures=3, lockout_s=60) as c:
         for _ in range(3):
