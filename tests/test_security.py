@@ -20,13 +20,6 @@ text(edited and "\n".join(edited) + "\n")
         AuditLog(tmp_path / "bad.jsonl")  # refuses to append to a corrupted log
 
 
-def test_audit_flood_is_capped_per_action(tmp_path):
-    log = AuditLog(tmp_path / "a.jsonl", ma0.0)  # other actions have their own budget
-
-
-# ----------------------------------------------------------------- pipeline signature policy
-
-
 def det_dict(sensor, **kw):
     d = {"sensor_id": sensor.id, "t": time.time(), "range_m": 1500.0, "azimuth_deg": 40.0, "elevation_deg": 3.0}
     d.update(kw)
