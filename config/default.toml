@@ -5,12 +5,6 @@
 
 [site]                      # origin of the shared local ENU frame (usually the protected site)
 lat = 4.7110
-lon = -74.0721
-alt_m = 2600.0
-
-[ingest]
-# sha256 = "<hash printed by keygen>"
-# --- sensors: the position and noise
 scan_period_s = 1.0
 name = "Protected core"
 kind = "circle"
