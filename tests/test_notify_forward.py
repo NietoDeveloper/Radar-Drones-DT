@@ -14,15 +14,7 @@ class Hub:
         outer = self
 
         class H(BaseHTTPRequestHandler):
-            def do_POST(self):  # noqa: N802
-                body = self.rfile.read(int(self.headers["content-length"]))
-                outer.requests.append((self.path, {k.lower(): v for k, v in self.headers.items()}, body))
-                if len(outer.requests) <= outer.fail_first:
-                    self.send_response(500)
-                    self.end_headers()
-                    return
-                out = json.dumps(outer.reply or {"accepted": len(json.loads(body)) if body.startswith(b"[") else 1,
-                                                 "rejected": 0}).encode()
+            def do_POST(self):              "rejected": 0}).encode()
                 self.send_response(200)
                 self.send_header("content-length", str(len(out)))
                 self.end_headers()
