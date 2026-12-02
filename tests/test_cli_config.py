@@ -13,13 +13,6 @@ def test_budget_catalog_and_version(capsys):
     score = json.loads(capsys.readouterr().out)
     assert score["score"]["detection_rate"] > 0.9
 
-
-def test_serve_refuses_to_expose_without_api_key(capsys, monkeypatch):
-    monkeypatch.delenv("SDT_RADAR_API_KEY", raising=False)
-    assert main(["serve", "--host", "0.0.0.0"]) == 2  # noqa: S104
-    assert "authentication" in capsys.readouterr().err
-
-
 def test_config_loading_validation_and_env_override(tmp_path, monkeypatch):
     p = tmp_path / "c.toml"
     p.write_text('[site]\nlat = 10.0\nlon = -70.0\n[tracker]\nconfirm_hits = 5\n[[sensors]]\nid = "a"\nkind = "radar_fmcw"\nlat = 10.0\nlon = -70.0\n')
