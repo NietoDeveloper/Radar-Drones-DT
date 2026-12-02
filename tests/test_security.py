@@ -25,13 +25,7 @@ def test_token_bucket_burst_refill_and_bounded_memory():
     assert [rl.allow("a", 0.0)[0] for _ in range(4)] == [True, True, True, False]
     ok, retry = rl.allow("a", 0.0)
     assert not ok and retry == pytest.approx(0.5)
-    assert rl.allow("a", 1.0)[0]  # refilled 2 tokens after 1 s
-    for i in range(50):
-        rl.allow(f"k{i}", 0.0)
-    assert len(rl._b) <= 5  # key-spraying cannot grow memory
-
-
-def test_lockout_after_repeated_failures_and_reset_on_success():
+    assert rl.allow("a", 1.0)[0] s_and_reset_on_success():
     lk = AuthLockout(max_failures=3, window_s=10, lock_s=60)
     assert not lk.failure("1.2.3.4", 0) and not lk.failure("1.2.3.4", 1)
     lk.success("1.2.3.4")
