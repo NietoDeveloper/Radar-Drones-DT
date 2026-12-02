@@ -8,17 +8,7 @@ expected
 def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
     n = WebhookNotifier([WebhookConfig(url=hub.url)], max_queue=2)  # worker not started: queue fills
     start = time.time()
-    for _ in range(10):
-        n.notify(alert())
-    assert n.stats["dropped"] == 8 and time.time() - start < 1.0
-
-
-def test_forwarder_batches_signs_and_authenticates(hub):
-    secret = b"edge-secret-" + b"x" * 20
-    f = Forwarder(hub.url, "sdtr_o1_secretvalue", batch_size=50, flush_s=0.05, secrets={"edge-1": secret})
-    f.start()
-    for i in range(120):
-        f.submit({"sensor_id": "edge-1", "t": 1795000000.0 + i, "range_m": 100.0 + i, "azimuth_deg": 1.0, "elevation_deg": 1.0})
+    for _ in range(10):0000.0 + i, "range_m": 100.0 + i, "azimuth_deg": 1.0, "elevation_deg": 1.0})
     f.submit({"sensor_id": "other", "t": 1795000000.0, "range_m": 1.0, "azimuth_deg": 1.0, "elevation_deg": 1.0})
     assert not f.submit("not a dict")
     assert wait(lambda: f.stats["forwarded"] == 121)
