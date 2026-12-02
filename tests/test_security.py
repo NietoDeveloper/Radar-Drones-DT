@@ -19,13 +19,6 @@ from sdt_radar.security import (
 text(edited and "\n".join(edited) + "\n")
         AuditLog(tmp_path / "bad.jsonl")  # refuses to append to a corrupted log
 
-
-def det_dict(sensor, **kw):signed_forged_replayed_and_skewed(monkeypatch, tmp_path):
-    monkeypatch.setenv("SDT_S1_SECRET", "s" * 32)
-    s1 = sensor_cfg("signed-1", hmac_secret_env="SDT_S1_SECRET")
-    s2 = sensor_cfg("plain-1")
-    pipe = Pipeline(settings_for(s1, s2, audit={"enabled": True, "path": str(tmp_path / "audit.jsonl")}))
-    pipe.start()
     secret = b"s" * 32
     good = det_dict(s1)
     good["sig"] = sign(secret, good)
