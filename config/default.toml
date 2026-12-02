@@ -1,7 +1,1 @@
-# SoftwareDT drone-radar backend v2 — example configuration.
-# Every key is optional (defaults shown). Unknown keys are errors, so typos never pass silently.
-# Secrets never live in this file: API keys are stored as SHA-256 hashes ([[api.keys]], create them with
-# `sdt-radar keygen`), sensor signing secrets come from the environment or a file.
-
-radius_m = 400.0
-level = "critical"
+# SoftwareDT drone-radar backend v
