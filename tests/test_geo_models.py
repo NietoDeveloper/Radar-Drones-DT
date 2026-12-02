@@ -16,15 +16,7 @@ def test_polar_conventions_azimuth_clockwise_from_north():
     assert polar_to_enu(100, 90, 0) == pytest.approx([100, 0, 0], abs=1e-9)  # east
     assert polar_to_enu(100, 0, 90) == pytest.approx([0, 0, 100], abs=1e-9)  # up
     r, az, el = enu_to_polar(polar_to_enu(500, 217.0, 12.0))
-    assert (r, az, el) == pytest.approx((500, 217.0, 12.0))
-    assert heading_deg(0, 1) == 0 and heading_deg(1, 0) == 90 and heading_deg(0, -1) == 180
-
-
-def test_polar_covariance_is_symmetric_psd_and_anisotropic():
-    c = polar_covariance(2000, 30, 5, 3, 1.0, 2.0)
-    assert np.allclose(c, c.T)
-    assert np.all(np.linalg.eigvalsh(c) > 0)
-    near, far = polar_covariance(200, 30, 5, 3, 1, 2), polar_covariance(2000, 30, 5, 3, 1, 2)
+    assert (r, az, el) == pytest.ap 3, 1, 2), polar_covariance(2000, 30, 5, 3, 1, 2)
     assert np.trace(far) > np.trace(near)  # cross-range error grows with range
 
 
