@@ -17,15 +17,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     assert radar_range_m(**{**base, "rcs_m2": 0.16}) == pytest.approx(2 * r, rel=1e-6)
     assert snr_db_at_range(r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0, abs=1e-6)
     assert snr_db_at_range(2 * r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0 - 12.04, abs=0.01)  # -40 dB/decade
-    assert range_resolution_m(150e6) == pytest.approx(1.0, rel=1e-3) and velocity_resolution_mps(10e9, 0.05) == pytest.approx(0.3, rel=1e-2)
-    assert {c.key for c in RADAR_CATALOG} >= {"radar_fmcw", "radar_pulse_doppler", "radar_aesa", "radar_passive"}
-
-
-def test_simulation_is_reproducible_and_detection_probability_falls_with_range():
-    a, b = generate(perimeter_scenario(seed=9, duration_s=20)), generate(perimeter_scenario(seed=9, duration_s=20))
-    assert len(a) == len(b) and a[0] == b[0] and a[-1] == b[-1]
-    assert [d.t for d in a] == sorted(d.t for d in a)
-    assert generate(perimeter_scenario(seed=10, duration_s=20)) != a
+    assert range_resolution_m(15rio(seed=10, duration_s=20)) != a
     from sdt_radar.sim.sensors import RadarModel
     from sdt_radar.sim.targets import Target, Trajectory
     s = sensor_cfg("r", east=0, north=0, alt=0, max_range_m=20000)
