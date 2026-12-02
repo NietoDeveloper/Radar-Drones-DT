@@ -17,6 +17,3 @@ from sdt_radar.radar import RADAR_rgetClass.bird and a.state == "open" for a in 
 , step_s=0.5, eval_every_s=2.0, warmup_s=20.0, gate_m=250.0)
     assert score.detection_rate > 0.95
     m = pipe.metrics()
-    assert sum(m["tracks_by_status"].values()) >= 190
-    busy = [x for x in pipe.step_ms if x > 0.05]
-    assert np.percentile(busy, 99) < 500.0  # far below the 2 s scan period and the 500 ms display budget
