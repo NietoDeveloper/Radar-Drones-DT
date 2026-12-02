@@ -11,15 +11,7 @@ def env(tmp_path):
     with make(tls_certfile="/tmp/x.pem", tls_keyfile="/tmp/x.key") as c:
         assert "strict-transport-security" in c.get("/health").headers  # HSTS when TLS is terminated here
 
-
-def test_security_events_land_in_a_verifiable_audit_log(env):
-    make, h, s, audit_path = env
-    with make() as c:
-        c.get("/api/v1/tracks", headers={"x-api-key": "sdtr_v1_nope"})  # auth failure
-        c.post("/api/v1/zones", headers=h["viewer"], json=ZONE)  # forbidden
-        c.post("/api/v1/zones", headers=h["operator"], json=ZONE)  # zone_create
-        c.delete("/api/v1/zones/z1", headers=h["operator"])  # zone_delete
-        c.post("/api/v1/sensors", headers=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
+eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
         rows = c.get("/api/v1/audit", headers=h["admin"]).json()
         actions = [r["action"] for r in rows]
         assert actions == ["auth_failure", "forbidden", "zone_create", "zone_delete", "sensor_register"]
