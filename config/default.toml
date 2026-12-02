@@ -18,13 +18,6 @@ batch_bucket_s = 0.25
 [tracker]
 sigma_accel_h_mps2 = 4.0
 sigma_accel_v_mps2 = 2.5
-max_confirm_speed_mps = 50.0 bearing-only (EO/IR, acoustic, RF DF) gate
-
-[classifier]
-enabled = true
-decision_threshold = 0.7
-forgetting = 0.92
-
 [alerts]
 lookahead_s = 30.0
 clear_after_s = 5.0
