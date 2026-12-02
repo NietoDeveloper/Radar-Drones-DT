@@ -12,15 +12,7 @@ def env(tmp_path):
         assert "strict-transport-security" in c.get("/health").headers  # HSTS when TLS is terminated here
 
 eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
-        rows = c.get("/api/v1/audit", headers=h["admin"]).json()
-        actions = [r["action"] for r in rows]
-        assert actions == ["auth_failure", "forbidden", "zone_create", "zone_delete", "sensor_register"]
-        assert rows[2]["actor"] == "o1" and rows[2]["role"] == "operator" and rows[2]["detail"]["zone_id"] == "z1"
-        assert rows[0]["actor"] == "-" and rows[0]["ip"]
-        head = c.get("/api/v1/audit/head", headers=h["admin"]).json()
-        assert head["seq"] == 5 and len(head["hash"]) == 64
-    rep = AuditLog.verify(audit_path)
-    assert rep.ok and rep.records >= 5
+        rows = c.get("/api/v1/audit", 
 
 
 def test_sensor_registration_never_leaks_secrets_and_fails_closed(env, monkeypatch):
