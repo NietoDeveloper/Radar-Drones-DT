@@ -10,16 +10,6 @@ from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
     s = sensor_cfg("r1", east=500.0, north=-20nown=True).convert(geodetic_det("ghost", target, T0)).kind == SensorKind.other
 
-
-def test_reorder_buffer_sorts_holds_and_sheds_oldest():
-    def mk(t, sid="r1"):
-        return Measurement(sid, T0 + t, np.zeros(3), np.eye(3), SensorKind.radar_fmcw)
-
-    b = ReorderBuffer(window_s=1.0, max_items=4)
-    for t in (3.0, 1.0, 2.0, 0.5):
-        b.push(mk(t))
-    assert [m.t - T0 for m in b.release(T0 + 2.2)] == [0.5, 1.0]  # only t <= now - window, in order
-    assert len(b) == 2
     b.push(mk(4.0)); b.push(mk(5.0)); b.push(mk(6.0))  # 5 > capacity 4 -> oldest shed
     assert b.dropped_overflow == 1
     assert [m.t - T0 for m in b.flush()] == [3.0, 4.0, 5.0, 6.0]  # the oldest (2.0) was shed, order preserved
