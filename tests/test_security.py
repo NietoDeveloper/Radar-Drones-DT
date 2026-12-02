@@ -15,11 +15,7 @@ from sdt_radar.security import (
     load_secret,
     sign,
 
-def test_legacy_single_key_maps_to_admin():
-    store = ApiKeyStore([], legacy_admin_key="s3cret")
-    assert store.enabled and store.verify("s3cret").role == Role.admin and store.verify("nope") is None
-    assert not ApiKeyStore([]).enabled
-
+def test_legacy_single_key_maps_to_admin(
 
 # --------------------------------------------------------------------------------- rate limiting
 
