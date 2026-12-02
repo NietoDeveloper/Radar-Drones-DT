@@ -16,7 +16,6 @@ udp_port = 9100             # JSON datagrams: object, array, or newline-delimite
 tcp_port = 9101             # newlineelimited JSON stream
 allow_unknown_sensors = false
 require_signatures = false  # true: every 
-[fusion]
 reorder_window_s = 0.2      # hold measurements this long (data time) to restore ordering
 batch_bucket_s = 0.25
 
