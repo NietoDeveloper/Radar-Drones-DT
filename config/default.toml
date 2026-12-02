@@ -12,11 +12,7 @@ alt_m = 2600.0
 host = "127.0.0.1"          # bind loopback unless a reverse proxy / firewall protects the ports
 udp_enabled = true          # false on a hub that only takes HTTPS from edge nodes
 tcp_enabled = true
-udp_port = 9100             # JSON datagrams: object, array, or newline-delimited
-tcp_port = 9101             # newlineelimited JSON stream
-allow_unknown_sensors = false
-require_signatures = false  # true: every 
-reorder_window_s = 0.2      # hold measurements this long (data time) to restore ordering
+udp_port = 9100             # JSON asurements this long (data time) to restore ordering
 batch_bucket_s = 0.25
 
 [tracker]
