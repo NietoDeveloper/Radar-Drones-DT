@@ -17,14 +17,6 @@ point_interval_s = 1.0      # one stored trajectory point per track per second
 # recorder_path = "data/raw.jsonl"   # raw detections for audit / deterministic replay
 
 [api]
-lockout_failures = 8        # ... and lockout after repeated failed authentications
-lockout_window_s = 60.0
-lockout_s = 300.0
-ws_ticket_ttl_s = 30.0      # single-use WebSocket tickets
-allow_query_api_key = false # keep false: keys in URLs leak into logs
-max_body_bytes = 5000000
-# API keys: hashed, with roles viewer < operator < admin. Generate with:  sdt-radar keygen --role admin
-# [[api.keys]]
 # id = "dashboard"
 # role = "viewer"
 # sha256 = "<hash printed by keygen>"
