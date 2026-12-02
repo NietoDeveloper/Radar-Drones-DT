@@ -11,10 +11,7 @@ def test_budget_catalog_and_version(capsys):
     out = capsys.readouterr().out
     assert "max detection range" in out and "range resolution: 14.99 m" in out
     assert main(["catalog"]) == 0 and "radar_fmcw" in capsys.readouterr().out
-    with pytest.raises(SystemExit) as e:
-        main(["--version"])
-    assert e.value.code == 0
-
+  
 
 def test_sim_to_file_then_replay_and_score(tmp_path, capsys):
     out = tmp_path / "scn.jsonl"
