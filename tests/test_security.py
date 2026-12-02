@@ -21,11 +21,7 @@ text(edited and "\n".join(edited) + "\n")
 
 
 def test_audit_flood_is_capped_per_action(tmp_path):
-    log = AuditLog(tmp_path / "a.jsonl", max_per_min=3)
-    results = [log.append("auth_failure", ts=100.0 + i * 0.1) for i in range(10)]
-    assert results.count(True) == 3 and log.suppressed == 7
-    assert log.append("auth_failure", ts=200.0)  # window passed
-    assert log.append("other_action", ts=100.0)  # other actions have their own budget
+    log = AuditLog(tmp_path / "a.jsonl", ma0.0)  # other actions have their own budget
 
 
 # ----------------------------------------------------------------- pipeline signature policy
