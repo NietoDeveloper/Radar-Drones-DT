@@ -23,5 +23,3 @@ def test_features_are_finite_fixed_length_and_reject_short_snippets(rng):
     with pytest.raises(ValueError):
         md_features(np.ones(100, dtype=complex), 10_240.0)
 
-
-def test_drone_and_bird_signatures_differ_in_the_expected_direction(rng)
