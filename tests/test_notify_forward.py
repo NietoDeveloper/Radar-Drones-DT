@@ -5,13 +5,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 expected
-def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
-    n = WebhookNotifier([WebhookConfig(url=
-    finally:
-
-        def do_POST(self):  # noqa: N802
-            Deny.hits += 1
-            self.rfile.read(int(self.headers["content-length"]))
+def test_webhook_queue_overflow_dropers["content-length"]))
             self.send_response(401)
             self.end_headers()
 
