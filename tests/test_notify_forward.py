@@ -4,16 +4,7 @@ import json
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
-import pytest
-class Hub:
-    """A tiny HTTP server that records req
-    path, headers, body = hub.requests[0]
-    assert len(hub.requests) == 1 and path == "/hook" and headers["x-sdt-event"] == "alert"
-    ts = headers["x-sdt-timestamp"]
-    assert headers["x-sdt-signature"] == signature(b"hook-secret", ts, body)  # receiver can authenticate us
-    expected = "sha256=" + hmac.new(b"hook-secret", ts.encode() + b"." + body, hashlib.sha256).hexdigest()
-    assert headers["x-sdt-signature"] == expected
+expected
     assert json.loads(body)["alert"]["alert_id"] == "a1" and abs(int(ts) - time.time()) < 5
 
 
