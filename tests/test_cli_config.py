@@ -6,14 +6,7 @@ from sdt_radar.cli import main
 from sdt_radar.config import Settings, load_settings
 
 
-def test_budget_catalog_and_version(capsys):
-    assert main(["budget", "--power-w", "10", "--gain-dbi", "30", "--bandwidth-mhz", "10"]) == 0
-    out = capsys.readouterr().out
-    assert "max detection range" in out))), "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
-    score = json.loads(capsys.readou
-    assert s.tracker.confirm_hits == 5 and s.sensors[0].id == "a" and s.api.api_key == "from-env"
-    with pytest.raises(Exception):  # noqa: B017
-        Settings.model_validate({"tracker": {"coast_after_s": 5, "max_coast_s": 2}})  # inconsistent
+def test_budget_catalog_and_version(capsys {"coast_after_s": 5, "max_coast_s": 2}})  # inconsistent
     with pytest.raises(Exception):  # noqa: B017
         Settings.model_validate({"unknown_section": {}})  # typos are errors, not silently ignored
     with pytest.raises(Exception):  # noqa: B017
