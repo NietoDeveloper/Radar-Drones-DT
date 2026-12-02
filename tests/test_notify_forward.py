@@ -6,15 +6,7 @@ import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 expected
 def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
-    n = WebhookNotifier([WebhookConfig(url=hub.url)], max_queue=2)  # worker not started: queue fills
-    start = time.time()for d in json.loa
-    good = Hub()
-    try:
-        g = Forwarder(good.url, None, flush_s=0.05)
-        g.start()
-        g.submit({"sensor_id": "e", "t": 1.0})
-        assert wait(lambda: g.stats["forwarded"] == 1)
-        g.stop()
+    n = WebhookNotifier([WebhookConfig(url=
     finally:
         good.close()
 
