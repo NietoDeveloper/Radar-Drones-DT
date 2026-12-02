@@ -20,10 +20,7 @@ def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
 
 
 def test_measurement_conversion_geodetic_and_rejections():
-    f = MeasurementFactory(FRAME, [sensor_cfg("rid", SensorKind.remote_id, sigma_range_m=4.0)])
-    target = np.array([300.0, 400.0, 90.0
-    m = f.convert(geodetic_det("rid", target, T0, sigma_h_m=3.0))
-    assert np.allclose(m.z, target, atol=1e-3)
+    f = MeasurementFactory(FRAME, [sensor_cfg("rid", SensorKind
     assert m.R[0, 0] == pytest.approx(9.0) and m.R[2, 2] == pytest.approx(4.5 ** 2)  # vertical defaults to 1.5x horizontal
     with pytest.raises(RejectedDetection):
         f.convert(Detection(sensor_id="ghost", t=T0, range_m=10, azimuth_deg=0, elevation_deg=0))  # unknown polar sensor
