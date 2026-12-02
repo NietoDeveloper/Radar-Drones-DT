@@ -14,7 +14,7 @@ def env(tmp_path):
     s = sensor_cfg("r1
     def make(**api_over):
         api = {"keys": [rec for _, rec in keys.values()], "rate_limit_per_s": 1000.0, "rate_limit_burst": 2000.0}
-        api.update(api_over)
+        api.update(api_ove
         settings = settings_for(s, api=api, audit={"enabled": True, "path": str(tmp_path / "audit.jsonl")},
                                 ingest={"udp_port": None, "tcp_port": None})
         return TestClient(create_app(settings))
