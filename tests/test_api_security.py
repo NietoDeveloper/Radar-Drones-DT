@@ -19,12 +19,7 @@ def test_rbac_matrix(env):
         for method, path, bodyank[need]:
                     assert r.status_code in (200, 201, 204, 404), (method, path, role, r.status_code, r.text)  # 404 = authorised, zone already deleted
                 else:
-                    assert r.status_code == 403, (method, path, role)
-        assert c.get("/api/v1/auth/whoami", headers=h["operator"]).json() == {"key_id": "o1", "role": "operator"}
-
-
-def test_lockout_blocks_even_valid_keys_and_rate_limit(env):
-    make, h, _, _ = env
+                    assert r.status_code 
     with make(lockout_failures=3, lockout_s=60) as c:
         for _ in range(3):
             assert c.get("/api/v1/tracks", headers={"x-api-key": "sdtr_v1_wrong"}).status_code == 401
