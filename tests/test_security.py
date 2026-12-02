@@ -16,15 +16,7 @@ from sdt_radar.security import (
     sign,
     verify,
 )
-from tests.helpers import sensor_cfg, settewer, rec_v["sha256"]), ("ops-1", Role.admin, rec_a["sha256"])])
-    pv, pa = store.verify(tok_v), store.verify(tok_a)
-    assert pv and pv.role == Role.viewer and pa and pa.key_id == "ops-1"
-    assert pa.allows(Role.operator) and pa.allows(Role.viewer) and not pv.allows(Role.operator)  # hierarchy
-    secret = tok_v.split("_", 2)[2]
-    assert store.verify(tok_v[:-1] + ("A" if tok_v[-1] != "A" else "B")) is None  # wrong secret
-    assert store.verify(f"sdtr_nobody_{secret}") is None  # unknown id
-    assert store.verify(None) is None and store.verify("") is None and store.verify("garbage") is None
-    with pytest.raises(ValueError):
+from tests.helpers import sensor_cfg, se
         generate_key(Role.viewer, "bad_id")
     with pytest.raises(ValueError):
         Role.parse("root")
