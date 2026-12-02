@@ -19,12 +19,7 @@ from sdt_radar.security import (
     assert not verify(secret, {**det, "range
 
 def test_replay_cache_ttl_and_secret_loading(tmp_path, monkeypatch):
-    rc = ReplayCache(ttl_s=10)
-    assert not rc.seen("a", 0) and rc.seen("a", 5) and not rc.seen("a", 20)
-    monkeypatch.setenv("SDT_TEST_SECRET", " from-env \n")
-    f = tmp_path / "secret"
-    f.write_text("from-file\n")
-    assert load_secret("SDT_TEST_SECRET", None) == b"from-env"
+    rc = ReplayCache(ttl_s=10)T", None) == b"from-env"
     assert load_secret(None, str(f)) == b"from-file"
     assert load_secret("MISSING_VAR", None) is None
 
