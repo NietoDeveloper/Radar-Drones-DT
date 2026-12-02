@@ -13,12 +13,7 @@ def test_classification_attaches_ansim_frame_  # noqa: N811
         return sim_frame_
 
 # ------------------------------------------------------------------------- scenario scoring
-def test_perimeter_scenario_meets_the_tracking_requirements():
-    scores = []
-    for seed in (1, 2, 3):
-        pipe, score, alerts = run_scenario(perimeter_scenario(seed=seed))
-        scores.append(score)
-        assert any(a.type.value == "zone_intrusion" and a.target_class == TargetClass.drone for a in alerts)
+def test_perimeter_scenario_meets_the_tracking_on" and a.target_class == TargetClass.drone for a in alerts)
         assert not any(a.target_class == TargetClass.bird and a.state == "open" for a in alerts if a.level.value == "critical" and a.risk > 0.5)
     for sc in scores:
         assert sc.detection_rate >= 0.97
