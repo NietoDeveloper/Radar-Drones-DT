@@ -15,13 +15,7 @@ alt_m = 2600.0
 enabled = true
 path = "data/audit.jsonl"
 max_per_min = 30
-
-[logging]
-format = "text"             # "json" for log shippers
-level = "INFO"
-
-# [[notify.webhooks]]       # signed outbound alert delivery
-# url = "https://hooks.example.com/radar"
+m/radar"
 # secret_env = "SDT_WEBHOOK_SECRET"
 # min_level = "warning"
 
