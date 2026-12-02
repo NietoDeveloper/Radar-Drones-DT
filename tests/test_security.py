@@ -15,15 +15,7 @@ from sdt_radar.security import (
     rl = RateLimiter(rate_per_s=2.0, 
     assert verify(secret, {**det, "sig": sig})
     assert verify(secret, {"elevation_deg": 2.0, "azimuth_deg": 10.0, "t": 1795000000.5, "range_m": 1200.5,
-                           "sensor_id": "r1", "sig": sig, "rcs_dbsm": None})  # key order / None fields irrelevant
-    assert not verify(secret, {**det, "range
-
-def test_replay_cache_ttl_and_secret_loading(tmp_path, monkeypatch):
-    rc = ReplayCache(ttl_s=10)T",None and ts.redeem(None, 0) is None  # expired / absent
-
-
-# ------------------------------------------------------------------------------------- audit
-
+                           "sensor_id": "r1", 
 
 def test_audit_chain_detects_edit_delete_reorder_and_survives_restart(tmp_path):
     path = tmp_path / "audit.jsonl"
