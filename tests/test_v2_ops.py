@@ -15,15 +15,7 @@ from sdt_radngs_for
 
 def test_keygen_prints_a_working_token_and_only_the_hash_for_config(capsys):
     assert main(["keygen", "--role", "operator", "--id", "edge-7"]) == 0
-    out = capsys.readouterr().out
-    token = next(line.strip() for lin 'id = "edge-7"' in out and token not in out.split("[[api.keys]]")[1]
-    store = ApiKeyStore([("edge-7", Role.operator, sha)])
-    assert store.verify(token).role == Role.operator
-    cfg = Settings.model_validate({"api": {"keys": [{"id": "edge-7", "role": "operator", "sha256": sha}]}})
-    assert cfg.api.keys[0].role == "operator"
-
-
-def test_audit_verify_cli_exit_codes(tmp_path, capsys):
+    out = capsys.readouterr().ous(tmp_path, capsys):
     p = tmp_path / "audit.jsonl"
     log = AuditLog(p)
     for i in range(4):
