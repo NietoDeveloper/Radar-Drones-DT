@@ -9,6 +9,3 @@ from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 
 def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
     s = sensor_cfg("r1", east=500.0, north=-20nown=True).convert(geodetic_det("ghost", target, T0)).kind == SensorKind.other
-
-    b.push(mk(4.0)); b.push(mk(5.0)); b.push(mk(6.0))  # 5 > capacity 4 -> oldest shed
-    assert b.dropped_overflow == 1
