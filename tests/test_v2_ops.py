@@ -24,15 +24,7 @@ def test_unsafe_or_inconsistent_v2_configuration_is_rejected(bad):
 
 def test_json_logs_carry_the_request_id():
     rec = logging.LogRecord("sdt_radar.test", logging.WARNING, __file__, 1, "something %s", ("odd",), None)
-    token = request_id.set("req-123456789")
-    try:
-        row = json.loads(JsonFormatter().format(rec))
-    finally:
-        request_id.reset(token)
-    assert row["msg"] == "something odd" and row["level"] == "WARNING" and row["request_id"] == "req-123456789"
-
-
-async def test_retention_task_prunes_old_points_and_audits_it(tmp_path):
+    token = request_id.set("req-123456789nd_audits_it(tmp_path):
     s = settings_for(storage={"kind": "memory", "retention_days": 1.0}, audit={"enabled": True, "path": str(tmp_path / "a.jsonl")},
                      ingest={"udp_port": None, "tcp_port": None})
     pipe = Pipeline(s)
