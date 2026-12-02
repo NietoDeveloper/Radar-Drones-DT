@@ -20,13 +20,7 @@ text(edited and "\n".join(edited) + "\n")
         AuditLog(tmp_path / "bad.jsonl")  # refuses to append to a corrupted log
 
 
-def det_dict(sensor, **kw):
-    d = {"sensor_id": sensor.id, "t": time.time(), "range_m": 1500.0, "azimuth_deg": 40.0, "elevation_deg": 3.0}
-    d.update(kw)
-    return d
-
-
-def test_signed_sensor_policy_unsigned_forged_replayed_and_skewed(monkeypatch, tmp_path):
+def det_dict(sensor, **kw):signed_forged_replayed_and_skewed(monkeypatch, tmp_path):
     monkeypatch.setenv("SDT_S1_SECRET", "s" * 32)
     s1 = sensor_cfg("signed-1", hmac_secret_env="SDT_S1_SECRET")
     s2 = sensor_cfg("plain-1")
