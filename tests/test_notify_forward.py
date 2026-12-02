@@ -15,18 +15,7 @@ def hub():
     h = Hub()
     yield h
     h.close()
-
-
-def wait(cond, timeout=5.0):
-    end = time.time() + timeout
-    while time.time() < end:
-def test_webhook_is_signed_filtered_by_level_and_never_blocks(hub, monkeypatch):
-    monkeypatch.setenv("SDT_HOOK_SECRET", "hook-secret")
-    n = WebhookNotifier([WebhookConfig(url=hub.url + "/hook", secret_env="SDT_HOOK_SECRET", min_level=AlertLevel.warning)])
-    n.start()
-    n.notify(alert(AlertLevel.info))  # below min_level: not sent
-    n.notify(alert(AlertLevel.critical))
-    assert wait(lambda: n.stats["sent"] == 1)
+ == 1)
     n.stop()
     path, headers, body = hub.requests[0]
     assert len(hub.requests) == 1 and path == "/hook" and headers["x-sdt-event"] == "alert"
