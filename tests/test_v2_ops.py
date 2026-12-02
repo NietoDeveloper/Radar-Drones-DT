@@ -19,11 +19,7 @@ def test_keygen_prints_a_working_token_and_only_the_hash_for_config(capsys):
 
 def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     monkeypatch.delenv("SDT_NO_SUCH", raising=False)
-    assert main(["forward", "--hub", "http://127.0.0.1:1", "--sign", "edge-1=SDT_NO_SUCH"]) == 2
-    assert main(["forward", "--hub", "http://127.0.0.1:1", "--api-key-env", "SDT_NO_SUCH"]) == 2
-
-
-@pytest.mark.parametrize("bad", [
+    assert main(["forward", "--hub",
     {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
     {"api": {"keys": [{"id": "a", "role": "root", "sha256": "0" * 64}]}},
     {"api": {"keys": [{"id": "a b", "role": "viewer", "sha256": "0" * 64}]}},
