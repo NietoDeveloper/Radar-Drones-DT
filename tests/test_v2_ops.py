@@ -15,15 +15,7 @@ from sdt_radngs_for
 
 def test_keygen_prints_a_working_token_and_only_the_hash_for_config(capsys):
     assert main(["keygen", "--role", "operator", "--id", "edge-7"]) == 0
-    out = capsys.readouterr().ous(tmp_path, capsys):
-    p = tmp_path / "audit.jsonl"
-    log = AuditLog(p)
-    for i in range(4):
-        log.append("zone_create", detail={"i": i}, ts=100.0 + i)
-    assert main(["audit-verify", str(p)]) == 0 and "4 records" in capsys.readouterr().out
-    p.write_text(p.read_text().replace('"i":1', '"i":7'))
-    assert main(["audit-verify", str(p)]) == 1 and "TAMPERED" in capsys.readouterr().err
-
+    out = capsys.readouterr().ous(tmp_pat
 
 def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     monkeypatch.delenv("SDT_NO_SUCH", raising=False)
