@@ -14,16 +14,7 @@ def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0),
     for k in range(n):
         pos = np.array(p0) + np.array(v) * k
         nz = rng.normal(0, [noise, noise * 1e-3, noise * 1e-3]) if noise else None
-        extra = {}
-        if md is not None:olate=False)
-    assert len(out) == 1 and out[0].status == TrackStatus.confirmed
-    t = out[0]
-    assert t.speed_mps == pytest.approx(15.8, abs=1.5) and t.heading_deg == pytest.approx(71.6, abs=5)
-    assert t.sensors == ["r1"] and 4.7 < t.lat < 4.8 and -74.1 < t.lon < -74.0 and t.alt_m > 2600
-    assert pipe.metrics()["counters"]["received"] == 8
-
-
-def test_invalid_and_unknown_inputs_are_counted_never_crash():
+        extra = {}never_crash():
     s = sensor_cfg("r1")
     pipe = Pipeline(settings_for(s)); pipe.start()
     assert not pipe.ingest_raw({"sensor_id": "r1", "t": T0, "range_m": -1})  # invalid
