@@ -9,14 +9,7 @@ def env(tmp_path):
     def make(**api_over):
         api = {"keys": [rec for _, rec in keys.values()], "rate_limit_per_s": 1000.0, "rate_limit_burst": 2000.0}
         api.update(api_ove
-        settings = settings_for(s, api=api, audit={"enabled": True, "path": str(tmp_path / "audit.jsonl")},
-                                ingest={"u
-def test_rbac_matrix(env):
-    make, h, s, _ = env
-    with make() as c:
-        t1 = c.post("/api/v1/auth/ws-ticket"tream", headers=h["viewer"]) as ws:
-            assert ws.receive_json()["ted_hosts=["testserver", "good.example"]) as c:
-        r = c.get("/api/v1/tracks", headers=h["viewer"])
+        settings = settings_for(s, api=api, audit=)
         assert r.headers["x-content-type-options"] == "nosniff" and r.headers["x-frame-options"] == "DENY"
         assert r.headers["cache-control"] == "no-store" and "default-src 'none'" in r.headers["content-security-policy"]
         assert "strict-transport-security" not in r.headers and "server" not in r.headers
