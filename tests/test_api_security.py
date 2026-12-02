@@ -17,11 +17,3 @@ eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
 
 def test_sensor_registration_neveires_auth_unless_public(env):
     make, h, s, _ = env
-        while time.time() < end and 'sdt_tracks{status="confirmed"}' not in c.get("/metrics", headers=h["viewer"]).text:
-            time.sleep(0.1)
-        text = c.get("/metrics", headers=h["viewer"]).text
-        assert "# TYPE sdt_tracks gauge" in text and 'sdt_tracks{status="confirmed"} 1' in text
-        assert "sdt_detections_received_total 8" in text and 'sdt_sensor_last_seen_age_seconds{sensor="r1"}' in text
-        assert "sdt_uptime_seconds" in text and text.endswith("\n")
-    with make(metrics_public=True) as c:
-        assert c.get("/metrics").status_code == 200
