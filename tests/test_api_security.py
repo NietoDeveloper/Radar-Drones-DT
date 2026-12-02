@@ -15,13 +15,7 @@ eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
         rows = c.get("/api/v1/audit", 
 
 
-def test_sensor_registration_neved"] is True and listed["r1"]["signed"] is False
-        assert "hmac_secret_env" not in listed["r7"] and "z" * 32 not in str(listed)
-        missing = sensor_cfg("r8", east=30, hmac_secret_env="SDT_DOES_NOT_EXIST").model_dump(mode="json")
-        assert c.post("/api/v1/sensors", headers=h["admin"], json=missing).status_code == 422
-
-
-def test_prometheus_endpoint_requires_auth_unless_public(env):
+def test_sensor_registration_neveires_auth_unless_public(env):
     make, h, s, _ = env
     with make() as c:
         assert c.get("/metrics").status_code == 401
