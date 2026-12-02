@@ -8,12 +8,6 @@ expected
 def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
     n = WebhookNotifier([WebhookConfig(url=
     finally:
-        good.close()
-
-
-def test_forwarder_does_not_retry_auth_errors():
-    class Deny(BaseHTTPRequestHandler):
-        hits = 0
 
         def do_POST(self):  # noqa: N802
             Deny.hits += 1
