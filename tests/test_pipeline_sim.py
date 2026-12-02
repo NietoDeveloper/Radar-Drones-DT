@@ -11,14 +11,7 @@ from sdt_radar.radar import RADAR_CATALOG, radar_range_m, range_resolution_m, sn
 def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
-    short = Detection(sensor_id="r1", t=T0 + 11, range_m=1500, azimuth_deg=70, elevation_deg=3, md_prf_hz=10240.0,
-                      md_iq_b64=encode_i
-    rec.close()
-    assert sum(1 for _ in open(path)) == len(dets)
-    assert next(read_jsonl(path)).sensor_id == dets[0].sensor_id
-
-    def final_state():
-        p = Pipeline(scn.settings()); p.start()
+    short = Detection(sensor_id="r1", ttart()
         replay(read_jsonl(path), p)
         return sorted((round(t.east_m, 3), round(t.north_m, 3), t.status.value) for t in p.snapshot(dets[-1].t + 0.0, extrapolate=False, include_tentative=True))
 
