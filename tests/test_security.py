@@ -18,16 +18,7 @@ from sdt_radar.security import (
                            "sensor_id": "r1", 
 
 def test_audit_chain_detects_edit_delete_reorder_and_survives_restart(tmp_path):
-    path = tmp_path / "audit.jsonl"
-    log = AuditLog(path)es()
-    assert AuditLog.verify(path).records == 6
-
-    def tampered(new_lines):
-        p = tmp_path / "t.jsonl"
-        p.write_text("\n".join(new_lines) + "\n")
-        return AuditLog.verify(p)
-
-    edited = list(lines)
+    path = tmp_path / "audit.json
     edited[2] = edited[2].replace('"zone":2', '"zone":99')
     rep = tampered(edited)
     assert not rep.ok and rep.error_line == 3 and "altered" in rep.error
