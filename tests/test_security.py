@@ -16,10 +16,7 @@ from sdt_radar.security import (
     sign,
     verify,
 )
-from tests.helpers import sensor_cfg, settings_for
-"ops-1")
-    assert set(rec_v) == {"id", "role", "sha256"} and tok_v not in json.dumps(rec_v)  # only the hash is stored
-    store = ApiKeyStore([(rec_v["id"], Role.viewer, rec_v["sha256"]), ("ops-1", Role.admin, rec_a["sha256"])])
+from tests.helpers import sensor_cfg, settewer, rec_v["sha256"]), ("ops-1", Role.admin, rec_a["sha256"])])
     pv, pa = store.verify(tok_v), store.verify(tok_a)
     assert pv and pv.role == Role.viewer and pa and pa.key_id == "ops-1"
     assert pa.allows(Role.operator) and pa.allows(Role.viewer) and not pv.allows(Role.operator)  # hierarchy
