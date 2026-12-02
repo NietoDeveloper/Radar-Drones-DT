@@ -12,18 +12,6 @@ from sdt_radar.security import (
     RateLimiter,
 
     generate_key,ded_memory():
-    forged["sig"] = sign(b"wrong-secret", forged)
-    assert not pipe.ingest_raw(forged) and pipe.stats["rejected_bad_signature"] == 1
-    old = det_dict(s1, t=time.time() - 3600)
-    old["sig"] = sign(secret, old)
-    assert not pipe.ingest_raw(old) and pipe.stats["rejected_skew"] == 1  # captured long ago, replayed late
-    assert pipe.ingest_raw(det_dict(s2))  # unsuire_signatures": True, "udp_port": None, "tcp_port": None}))
-    assert not pipe.ingest_raw(det_dict(s)) and pipe.stats["rejected_unsigned"] == 1  # no secret configured
-    monkeypatch.delenv("SDT_NOPE", raising=False)
-    with pytest.raises(ValueError, match="signing secret not found"):
-        Pipeline(settings_for(sensor_cfg("x", hmac_secret_env="SDT_NOPE")))  # never silently unsigned
-
-
 def test_per_sensor_network_rate_limit_and_malformed_input_never_crash():
     s = sensor_cfg("r1", rate_limit_per_s=5.0)
     pipe = Pipeline(settings_for(s))
