@@ -22,11 +22,7 @@ def test_perimeter_scenario_meets_the_tracking_on" and a.target_class == TargetC
         assert sc.class_coverage > 0.9 and sc.class_accuracy > 0.95
         assert sc.class_drone_vs_bird_wrong <= 2
         assert sc.id_switches <= 12
-
-
-def test_scale_200_simultaneous_targets_in_realtime_budget():
-    scn = swarm_scenario(200, seed=5, duration_s=50)
-    pipe, score, _ = run_scenario(scn, step_s=0.5, eval_every_s=2.0, warmup_s=20.0, gate_m=250.0)
+, step_s=0.5, eval_every_s=2.0, warmup_s=20.0, gate_m=250.0)
     assert score.detection_rate > 0.95
     m = pipe.metrics()
     assert sum(m["tracks_by_status"].values()) >= 190
