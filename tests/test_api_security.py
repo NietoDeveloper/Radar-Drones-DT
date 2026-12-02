@@ -6,18 +6,7 @@ from fastapi.testclient import TestClient
 def env(tmp_path):
     keys = {r: generate_key(Role[r], r[:1] + "1") for r in ("viewer", "operator", "admin")}
     s = sensor_cfg("r1
-    def make(**api_over):
-        api = {"keys": [rec for _, rec in keys.values()], "rate_limit_per_s": 1000.0, "rate_limit_burst": 2000.0}
-        api.update(api_ove
-        settings = settings_for(s, api=api, audit=)
-        assert r.headers["x-content-type-options"] == "nosniff" and r.headers["x-frame-options"] == "DENY"
-        assert r.headers["cache-control"] == "no-store" and "default-src 'none'" in r.headers["content-security-policy"]
-        assert "strict-transport-security" not in r.headers and "server" not in r.headers
-        assert len(r.headers["x-request-id"]) >= 8
-        assert c.get("/health", headers={"x-request-id": "trace-abcdef123456"}).headers["x-request-id"] == "trace-abcdef123456"
-        assert c.get("/health", headers={"x-request-id": "bad id!"}).headers["x-request-id"] != "bad id!"
-        big = [{"sensor_id": "r1", "t": 1.0, "pad": "x" * 100}] * 100
-        assert c.post("/api/v1/ingest/detections", headers=h["operator"], json=big).status_code == 413
+    def make(**api_over):ons", headers=h["operator"], json=big).status_code == 413
         assert c.get("/health", headers={"host": "evil.example"}).status_code == 400  # Host header allow-list
     with make(tls_certfile="/tmp/x.pem", tls_keyfile="/tmp/x.key") as c:
         assert "strict-transport-security" in c.get("/health").headers  # HSTS when TLS is terminated here
