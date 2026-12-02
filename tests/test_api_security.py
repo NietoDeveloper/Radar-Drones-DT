@@ -6,9 +6,6 @@ from fastapi.testclient import TestClient
 
 from sdt_radar.api import create_app
 from sdt_radar.security import AuditLog, Role, generate_key
-from tests.helpers import SITE, polar_det, sensor_cfg, settings_for
-
-ZONE = {"id": "z1", "name": "Z", "kind": "circle", "center_lat": SITE.lat, "center_lon": SITE.lon, "radius_m": 500}
 
 
 @pytest.fixture
