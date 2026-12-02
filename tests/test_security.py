@@ -3,4 +3,4 @@ import time
 
 import pytest
 
-from sdt_radar.models impor
+from sdt_radar.models im
