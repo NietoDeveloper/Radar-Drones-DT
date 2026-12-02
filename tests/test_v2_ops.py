@@ -7,4 +7,4 @@ import numpy as np
 import pytest
 
 from sdt_radar.cli import main
-from sdt_radar.config im
+from sdt_radar.config 
