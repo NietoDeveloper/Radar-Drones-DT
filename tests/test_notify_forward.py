@@ -7,16 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 class Hub:
-    """A tiny HTTP server that records requests; ``fail_first`` makes the first N requests return 500."""
-
-
-@pytest.fixture
-def hub():
-    h = Hub()
-    yield h
-    h.close()
- == 1)
-    n.stop()
+    """A tiny HTTP server that records req
     path, headers, body = hub.requests[0]
     assert len(hub.requests) == 1 and path == "/hook" and headers["x-sdt-event"] == "alert"
     ts = headers["x-sdt-timestamp"]
