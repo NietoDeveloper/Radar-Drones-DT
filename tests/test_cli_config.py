@@ -16,12 +16,7 @@ def test_budget_catalog_and_version(capsys):
 def test_sim_to_file_then_replay_and_score(tmp_path, capsys):
     out = tmp_path / "scn.jsonl"
     assert main(["sim", "--scenario", "perimeter", "--seed", "3", "--duration", "40", "--out", str(out)]) == 0
-    assert out.exists() and sum(1 for ngs()))
-    capsys.readouterr()
-    assert main(["replay", str(out), "--config", str(cfg)]) == 0
-    res = json.loads(capsys.readouterr().out)
-    assert res["processed"] > 100 and res["confirmed"] >= 3 and res["metrics"]["counters"]["received"] > 100
-    assert main(["score", "--scenario", "swarm", "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
+    assert out.exists() and sum(1 for ngs())), "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
     score = json.loads(capsys.readouterr().out)
     assert score["score"]["detection_rate"] > 0.9
 
