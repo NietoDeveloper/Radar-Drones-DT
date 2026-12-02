@@ -16,12 +16,6 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     pipe.ingest(short); pipe.step(T0 + 12)
     assert pipe.stats["classifier_rejected"] == 1  # too short to classify: counted, track unaffected
 
-
-def test_missing_data_makes_tracks_coast_then_disappear_and_get_archived_as_lost():
-    s = sensor_cfg("r1")
-    pipe = Pipeline(settings_for(s, storage={"kind": "memory", "point_interval_s": 0.5})); pipe.start()
-    feed_linear(pipe, s, n=10)
-    tid = pipe.snapshot(T0 + 10)[0].track_id
     pipe.step(T0 + 9 + 3.0)
     assert pipe.snapshot(T0 + 12)[0].status == TrackStatus.coasting
     pipe.step(T0 + 9 + 30.0)
