@@ -21,13 +21,6 @@ m/radar"
 
 # --- sensors: the position and noise
 scan_period_s = 1.0
-sigma_radial_velocity_mps = 1.5   # range-rate noise used for Doppler-aided updates (omit to disable)
-# hmac_secret_env = "SDT_FMCW1_SECRET"   # sensor must sign every detection with this secret
-# rate_limit_per_s = 2000
-
-# --- zones (also manageable at runtime through POST /api/v1/zones) -------------------------
-[[zones]]
-id = "core"
 name = "Protected core"
 kind = "circle"
 center_lat = 4.7110
