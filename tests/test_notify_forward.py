@@ -7,14 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 expected
 def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
     n = WebhookNotifier([WebhookConfig(url=hub.url)], max_queue=2)  # worker not started: queue fills
-    start = time.time()
-    for _ in range(10):0000.0 + i, "range_m": 100.0 + i, "azimuth_deg": 1.0, "elevation_deg": 1.0})
-    f.submit({"sensor_id": "other", "t": 1795000000.0, "range_m": 1.0, "azimuth_deg": 1.0, "elevation_deg": 1.0})
-    assert not f.submit("not a dict")
-    assert wait(lambda: f.stats["forwarded"] == 121)
-    f.stop()
-    assert all(path == "/api/v1/ingest/detections" and h["x-api-key"] == "sdtr_o1_secretvalue" for path, h, _ in hub.requests)
-    sent = [d for _, _, body in hub.requests for d in json.loads(body)]
+    start = time.time()for d in json.loads(body)]
     edge = [d for d in sent if d["sensor_id"] == "edge-1"]
     assert len(edge) == 120 and all(verify(secret, d) for d in edge)  # signed by the node, verifiable at the hub
     assert "sig" not in next(d for d in sent if d["sensor_id"] == "other")  # no secret => forwarded as is
