@@ -10,10 +10,3 @@ def env(tmp_path):
         assert c.get("/health", headers={"host": "evil.example"}).status_code == 400  # Host header allow-list
     with make(tls_certfile="/tmp/x.pem", tls_keyfile="/tmp/x.key") as c:
         assert "strict-transport-security" in c.get("/health").headers  # HSTS when TLS is terminated here
-
-eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
-        rows = c.get("/api/v1/audit", 
-
-
-def test_sensor_registration_neveires_auth_unless_public(env):
-    make, h, s, _ = env
