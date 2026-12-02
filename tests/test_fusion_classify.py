@@ -5,8 +5,7 @@ from sdt_radar.classification import MicroDopplerClassifier, load_default_classi
 from sdt_radar.classification.model import make_dataset
 from sdt_radar.fusion import MeasurementFactory, RejectedDetection, ReorderBuffer, group_batches
 from sdt_radar.models import ClassPosterior, Detection, Measurement, SensorKind, TargetClass, encode_iq
-from tests.helpers import FRAME, T0, geodetic_det, polar_det, sensor_cfg
-
+from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 
 def test_measurement_conversion_polar_matches_geometry_and_north_offset():
     s = sensor_cfg("r1", east=500.0, north=-200.0, alt=10.0, north_offset_deg=0.0)
