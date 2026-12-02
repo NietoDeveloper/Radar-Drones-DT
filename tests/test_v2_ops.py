@@ -5,5 +5,3 @@ import time
 
 import numpy as np
 import pytest
-
-from sdt_radar.cli import main
