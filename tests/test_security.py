@@ -17,13 +17,7 @@ from sdt_radar.security import (
     verify,
 )
 from tests.helpers import sensor_cfg, settings_for
-
-# ------------------------------------------------------------------------------------------ keys
-
-
-def test_api_keys_roles_hashing_and_constant_time_paths():
-    tok_v, rec_v = generate_key(Role.viewer)
-    tok_a, rec_a = generate_key(Role.admin, "ops-1")
+"ops-1")
     assert set(rec_v) == {"id", "role", "sha256"} and tok_v not in json.dumps(rec_v)  # only the hash is stored
     store = ApiKeyStore([(rec_v["id"], Role.viewer, rec_v["sha256"]), ("ops-1", Role.admin, rec_a["sha256"])])
     pv, pa = store.verify(tok_v), store.verify(tok_a)
