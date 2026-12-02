@@ -9,16 +9,6 @@ lon = -74.0721
 alt_m = 2600.0
 
 [ingest]
-sigma_accel_h_mps2 = 4.0
-kind = "sqlite"             # or "memory"
-path = "data/radar.db"
-point_interval_s = 1.0      # one stored trajectory point per track per second
-# retention_days = 90       # auto-delete old points / closed records (hourly)
-# recorder_path = "data/raw.jsonl"   # raw detections for audit / deterministic replay
-
-[api]
-# id = "dashboard"
-# role = "viewer"
 # sha256 = "<hash printed by keygen>"
 
 [audit]                     # tamper-evident, hash-chained log of security events
