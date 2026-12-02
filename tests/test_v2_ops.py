@@ -18,16 +18,7 @@ def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
     {"api": {"keys": [{"id": "a", "role
 def test_unsafe_or_inconsistent_v2_configuration_is_rejected(bad):
-    with pytest.raises(Exception):  # noqa: B017
-        Settings.model_validate(bad)
-
-
-def test_json_logs_carry_the_request_id():
-    rec = logging.LogRecord("sdt_radar.test", logging.WARNING, __file__, 1, "something %s", ("odd",), None)
-    token = request_id.set("req-123456789nd_audits_it(tmp_path):
-    s = settings_for(storage={"kind": "memory", "retention_days": 1.0}, audit={"enabled": True, "path": str(tmp_path / "a.jsonl")},
-                     ingest={"udp_port": None, "tcp_port": None})
-    pipe = Pipeline(s)
+    with pytest.raises(Exc
     pipe.start()
     now = time.time()
 
