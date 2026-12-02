@@ -7,7 +7,7 @@ from sdt_radar.fusion import MeasurementFactory, RejectedDetection, ReorderBuffe
 from sdt_radar.models import ClassPosterior, Detection, Measurement, SensorKind, TargetClass, encode_iq
 from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 
-def test_measurement_conversion_polar_matches_geometry_and_north_offset():
+def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
     s = sensor_cfg("r1", east=500.0, north=-200.0, alt=10.0, north_offset_deg=0.0)
     f = MeasurementFactory(FRAME, [s])
     target = np.array([1500.0, 600.0, 120.0])
