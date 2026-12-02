@@ -11,14 +11,7 @@ from sdt_radar.radar import RADAR_CATALOG, radar_range_m, range_resolution_m, sn
 def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
-    short = Detection(sensor_id="r1", ttart()
-        replay(read_jsonl(path), p)
-        return sorted((round(t.east60}) == pytest.approx(2 * r, rel=1e-6)  # R ~ P^(1/4)
-    assert radar_range_m(**{**base, "rclt=0, max_range_m=20000)
-    model = RadarModel(s, r90_m=2500, scan_period_s=1.0, fa_per_scan=0.0)
-    rng = np.random.default_rng(0)
-
-    def pd_at(r):
+    short = Detection(sensor_id=
         pos = np.array([[0.0, r, 100.0]] * 2)
         tg = Target("t", "drone", -20.0, Trajectory(np.array([0.0, 1e4]), pos, np.zeros((2, 3))))
         return np.mean([bool(model.scan(0.0, T0, [tg], sim_frame(), rng)) for _ in range(400)])
