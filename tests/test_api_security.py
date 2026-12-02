@@ -16,15 +16,7 @@ def test_rbac_matrix(env):
                     assert r.status_code 
     with make(lockout_failures=3, lockout_s=60) as c:
         for _ in range(3):
-            assert c.get("/api/v1/tracks", headers={"x-api-key": "sdtr_v1_wrong"}).status_code == 401
-        r = c.get("/api/v1/tracks", headers=h["viewer"])
-        assert r.status_code == 429 and int(r.headers["retry-after"]) >= 1  # brute force => locked out
-    with make(rate_limit_per_s=1.0, rate_limit_burst=3.0) as c:
-        codes = [c.get("/api/v1/tracks", headers=h["viewer"]).status_code for _ in range(8)]
-        assert codes[:3] == [200, 200, 200] and 429 in codes
-
-
-def test_websocket_tickets_single_use_and_query_keys_refused(env):
+            assert c.get("/api/v1/tra_and_query_keys_refused(env):
     make, h, _, _ = env
     token = h["viewer"]["x-api-key"]
     with make() as c:
