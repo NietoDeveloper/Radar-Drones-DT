@@ -3,12 +3,5 @@
 # Secrets never live in this file: API keys are stored as SHA-256 hashes ([[api.keys]], create them with
 # `sdt-radar keygen`), sensor signing secrets come from the environment or a file.
 
-[site]                      # origin of the shared local ENU frame (usually the protected site)
-lat = 4.7110
-scan_period_s = 1.0
-name = "Protected core"
-kind = "circle"
-center_lat = 4.7110
-center_lon = -74.0721
 radius_m = 400.0
 level = "critical"
