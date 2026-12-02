@@ -23,13 +23,6 @@ lockout_s = 300.0
 ws_ticket_ttl_s = 30.0      # single-use WebSocket tickets
 allow_query_api_key = false # keep false: keys in URLs leak into logs
 max_body_bytes = 5000000
-metrics_public = false      # true only if /metrics is scraped inside a private network
-trust_proxy_headers = false # true only behind your own reverse proxy
-allowed_hosts = []          # e.g. ["radar.example.com"]
-cors_origins = []           # e.g. ["http://localhost:3000"] for a browser dashboard
-# tls_certfile = "/etc/ssl/radar.pem"   # or terminate TLS in a reverse proxy
-# tls_keyfile  = "/etc/ssl/radar.key"
-
 # API keys: hashed, with roles viewer < operator < admin. Generate with:  sdt-radar keygen --role admin
 # [[api.keys]]
 # id = "dashboard"
