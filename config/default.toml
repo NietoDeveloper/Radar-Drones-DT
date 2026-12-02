@@ -26,7 +26,7 @@ batch_bucket_s = 0.25
 [tracker]
 gate_chi2 = 21.1            # Mahalnobis^2 association gate (3 dof, 99.99 %)
 confirm_hits = 5
-confirm_window_s = 12.0
+confirm_window_s = 12
 tentative_timeout_s = 4.0
 coast_after_s = 2.0
 max_coast_s = 8.0
