@@ -8,16 +8,7 @@ from sdt_radar.models import ClassPosterior, Detection, Measurement, SensorKind,
 from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 
 def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
-    s = sensor_cfg("r1", east=500.0, north=-200.0, alt=10.0, north_offset_deg=0.0)
-    f = MeasurementFactory(FRAME, [s])
-    target = np.array([1500.0, 600.0, 120.0])
-    m = f.convert(polar_det(s, target, T0))
-    assert np.allclose(m.z, target, atol=1e-3) and m.R.shape == (3, 3) and m.kind == SensorKind.radar_fmcw
-    s_off = sensor_cfg("r2", east=0, north=0, alt=10.0, north_offset_deg=90.0)  # radar mounted rotated 90 degrees
-    f.add_sensor(s_off)
-    d = Detection(sensor_id="r2", t=T0
-        f.convert(geodetic_det("ghost", target, T0))  # unknown sensor not allowed by default
-    assert MeasurementFactory(FRAME, [], allow_unknown=True).convert(geodetic_det("ghost", target, T0)).kind == SensorKind.other
+    s = sensor_cfg("r1", east=500.0, north=-20nown=True).convert(geodetic_det("ghost", target, T0)).kind == SensorKind.other
 
 
 def test_reorder_buffer_sorts_holds_and_sheds_oldest():
