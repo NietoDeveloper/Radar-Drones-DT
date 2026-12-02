@@ -12,14 +12,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
     short = Detection(sensor_id="r1", t=T0 + 11, range_m=1500, azimuth_deg=70, elevation_deg=3, md_prf_hz=10240.0,
-                      md_iq_b64=encode_iq(np.ones(64, dtype=np.complex64)))
-    pipe.ingest(short); pipe.step(T0 + 12)
-    assert pipe.stats["classifier_rejected"] == 1  # too short to classify: counted, track unaffected
-
-    pipe.step(T0 + 9 + 3.0)
-    assert pipe.snapshot(T0 + 12)[0].status 
-    for d in dets:
-        rec.write(d)
+                      md_iq_b64=encode_i
     rec.close()
     assert sum(1 for _ in open(path)) == len(dets)
     assert next(read_jsonl(path)).sensor_id == dets[0].sensor_id
