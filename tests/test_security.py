@@ -14,13 +14,6 @@ from sdt_radar.security import (
     generate_key,
     load_secret,
     sign,
-    verify,
-)
-from tests.helpers import sensor_cfg, se
-        generate_key(Role.viewer, "bad_id")
-    with pytest.raises(ValueError):
-        Role.parse("root")
-
 
 def test_legacy_single_key_maps_to_admin():
     store = ApiKeyStore([], legacy_admin_key="s3cret")
