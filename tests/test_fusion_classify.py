@@ -33,4 +33,4 @@ def test_drone_and_bird_signatures_differ_in_the_expected_direction(rng):
 
 def test_classifier_heldout_accuracy_on_synthetic_data(clf):
     x, y = make_dataset(120, seed=4242)
-    pred = clf.p
+    pred = c
