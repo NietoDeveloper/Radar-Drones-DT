@@ -24,13 +24,7 @@ def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0),
     assert pipe.stats["rejected_inval
 
 def test_classification_attaches_and_decides_from_micro_doppler():
-    from sdt_radar.classification import synth_multirotor
-    s = sensor_cfg("r1")
-    pipe = Pipeline(settings_for(s)); pipe.start()
-    rng = np.random.default_rng(3)
-    feed_linear(pipe, s, n=10, md=lambda k: synth_multirotor(rng, 1024, 10_240.0, snr_db=14))
-    t = pipe.snapshot(T0 + 11)[0]
-    assert t.target_class == TargetClass.drone and t.class_confidence > 0.9
+    from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
     short = Detection(sensor_id="r1", t=T0 + 11, range_m=1500, azimuth_deg=70, elevation_deg=3, md_prf_hz=10240.0,
                       md_iq_b64=encode_iq(np.ones(64, dtype=np.complex64)))
