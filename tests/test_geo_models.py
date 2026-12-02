@@ -17,21 +17,7 @@ def test_polar_conventions_azimuth_clockwise_from_north():
         Detection(sensor_id="x", t=T0, range_m=1, azimuth_deg=1)  # partial polar
     with pytest.raises(ValidationError):
         Detection(**_polar(), lat=1, lon=1, alt_m=1)  # both
-
-
-@pytest.mark.parametrize("bad", [+ 1j * np.random.default_rng(1).normal(size=300)).astype(np.complex64)
-    assert np.allclose(decode_iq(encode_iq(iq)), iq)
-    with pytest.raises(ValidationError):
-        Detection(**_polar(), md_iq_b64=encode_iq(iq))  # prf missing
-    with pytest.raises(ValueError):
-        decode_iq("AAAA")  # not whole complex64 samples
-    nan_iq = np.array([complex(float("nan"), 0)], dtype=np.complex64)
-    with pytest.raises(ValueError):
-        decode_iq(encode_iq(nan_iq))
-
-
-def test_zone_and_sensor_validation():
-    Zone(id="a", name="A", kind="circle", center_lat=4.7, center_lon=-74.0, radius_m=100)
+_lat=4.7, center_lon=-74.0, radius_m=100)
     with pytest.raises(ValidationError):
         Zone(id="a", name="A", kind="circle", center_lat=4.7)
     with pytest.raises(ValidationError):
