@@ -11,16 +11,7 @@ from sdt_radar.security import (
     AuthLockout,
     RateLimiter,
 
-    generate_key,
-    load_secret,
-    sign,
-
-def test_legacy_single_key_maps_to_admin(
-
-# --------------------------------------------------------------------------------- rate limiting
-
-
-def test_token_bucket_burst_refill_and_bounded_memory():
+    generate_key,ded_memory():
     rl = RateLimiter(rate_per_s=2.0, burst=3.0, max_keys=5)
     assert [rl.allow("a", 0.0)[0] for _ in range(4)] == [True, True, True, False]
     ok, retry = rl.allow("a", 0.0)
