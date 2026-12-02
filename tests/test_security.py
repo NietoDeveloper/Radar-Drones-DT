@@ -19,14 +19,7 @@ from sdt_radar.security import (
     assert not verify(secret, {**det, "range
 
 def test_replay_cache_ttl_and_secret_loading(tmp_path, monkeypatch):
-    rc = ReplayCache(ttl_s=10)T", None) == b"from-env"
-    assert load_secret(None, str(f)) == b"from-file"
-    assert load_secret("MISSING_VAR", None) is None
-Role.viewer)[0]) or __import__("sdt_radar.security", fromlist=["Principal"]).Principal("k", Role.viewer)
-    t = ts.issue(principal, 0.0)
-    assert ts.redeem(t, 1.0) == principal and ts.redeem(t, 1.0) is None  # single use
-    t2 = ts.issue(principal, 0.0)
-    assert ts.redeem(t2, 11.0) is None and ts.redeem(None, 0) is None  # expired / absent
+    rc = ReplayCache(ttl_s=10)T",None and ts.redeem(None, 0) is None  # expired / absent
 
 
 # ------------------------------------------------------------------------------------- audit
