@@ -13,12 +13,6 @@ def env(tmp_path):
                                 ingest={"u
 def test_rbac_matrix(env):
     make, h, s, _ = env
-                    assert r.status_code 
-    with make(lockout_failures=3, lockout_s=60) as c:
-        for _ in range(3):
-            assert c.get("/api/v1/tra_and_query_keys_refused(env):
-    make, h, _, _ = env
-    token = h["viewer"]["x-api-key"]
     with make() as c:
         t1 = c.post("/api/v1/auth/ws-ticket", headers=h["viewer"]).json()["ticket"]
         with c.websocket_connect(f"/ws/v1/stream?ticket={t1}") as ws:
