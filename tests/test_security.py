@@ -22,13 +22,7 @@ def test_replay_cache_ttl_and_secret_loading(tmp_path, monkeypatch):
     rc = ReplayCache(ttl_s=10)T", None) == b"from-env"
     assert load_secret(None, str(f)) == b"from-file"
     assert load_secret("MISSING_VAR", None) is None
-
-
-def test_ws_tickets_are_single_use_and_expire():
-    ts = TicketStore(ttl_s=10)
-    _, rec = generate_key(Role.viewer)
-    p = ApiKeyStore([(rec["id"], Role.viewer, rec["sha256"])])
-    principal = p.verify(generate_key(Role.viewer)[0]) or __import__("sdt_radar.security", fromlist=["Principal"]).Principal("k", Role.viewer)
+Role.viewer)[0]) or __import__("sdt_radar.security", fromlist=["Principal"]).Principal("k", Role.viewer)
     t = ts.issue(principal, 0.0)
     assert ts.redeem(t, 1.0) == principal and ts.redeem(t, 1.0) is None  # single use
     t2 = ts.issue(principal, 0.0)
