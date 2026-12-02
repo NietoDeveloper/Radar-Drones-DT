@@ -14,13 +14,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     short = Detection(sensor_id="r1", ttart()
         replay(read_jsonl(path), p)
         return sorted((round(t.east60}) == pytest.approx(2 * r, rel=1e-6)  # R ~ P^(1/4)
-    assert radar_range_m(**{**base, "rcs_m2": 0.16}) == pytest.approx(2 * r, rel=1e-6)
-    assert snr_db_at_range(r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0, abs=1e-6)
-    assert snr_db_at_range(2 * r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0 - 12.04, abs=0.01)  # -40 dB/decade
-    assert range_resolution_m(15rio(seed=10, duration_s=20)) != a
-    from sdt_radar.sim.sensors import RadarModel
-    from sdt_radar.sim.targets import Target, Trajectory
-    s = sensor_cfg("r", east=0, north=0, alt=0, max_range_m=20000)
+    assert radar_range_m(**{**base, "rclt=0, max_range_m=20000)
     model = RadarModel(s, r90_m=2500, scan_period_s=1.0, fa_per_scan=0.0)
     rng = np.random.default_rng(0)
 
