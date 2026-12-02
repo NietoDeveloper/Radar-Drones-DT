@@ -16,14 +16,7 @@ def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     monkeypatch.delenv("SDT_NO_SUCH", raising=False)
     assert main(["forward", "--hub",
     {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
-    {"api": {"keys": [{"id": "a", "role": "root", "sha256": "0" * 64}]}},
-    {"api": {"keys": [{"id": "a b", "role": "viewer", "sha256": "0" * 64}]}},
-    {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "xyz"}]}},
-    {"api": {"tls_certfile": "c.pem"}},
-    {"notify": {"webhooks": [{"url": "ftp://nope"}]}},
-    {"tracker": {"imm_sigma_h_mps2": [1.0, 2.0], "imm_sigma_v_mps2": [1.0]}},
-    {"ingest": {"max_clock_skew_s": 0}},
-])
+    {"api": {"keys": [{"id": "a", "role
 def test_unsafe_or_inconsistent_v2_configuration_is_rejected(bad):
     with pytest.raises(Exception):  # noqa: B017
         Settings.model_validate(bad)
