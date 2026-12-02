@@ -6,14 +6,6 @@ import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
-
-from sdt_radar.config import WebhookConfig
-from sdt_radar.forwarder import Forwarder
-from sdt_radar.models import AlertLevel, AlertOut, AlertType, TargetClass
-from sdt_radar.notify import WebhookNotifier, signature
-from sdt_radar.security import verify
-
-
 class Hub:
     """A tiny HTTP server that records requests; ``fail_first`` makes the first N requests return 500."""
 
