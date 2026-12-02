@@ -14,12 +14,7 @@ class Hub:
         outer = self
 
         class H(BaseHTTPRequestHandler):
-            def do_POST(self):              "rejected": 0}).encode()
-                self.send_response(200)
-                self.send_header("content-length", str(len(out)))
-                self.end_headers()
-                self.wfile.write(out)
-
+            def do_POST(self):              "rejec
             def log_message(self, *a):
                 pass
 
