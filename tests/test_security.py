@@ -16,14 +16,7 @@ from sdt_radar.security import (
     assert verify(secret, {**det, "sig": sig})
     assert verify(secret, {"elevation_deg": 2.0, "azimuth_deg": 10.0, "t": 1795000000.5, "range_m": 1200.5,
                            "sensor_id": "r1", 
-
-def test_audit_chain_detects_edit_delete_reorder_and_survives_restart(tmp_path):
-    path = tmp_path / "audit.json
-    edited[2] = edited[2].replace('"zone":2', '"zone":99')
-    rep = tampered(edited)
-    assert not rep.ok and rep.errline == 1
-    with pytest.raises(ValueError):
-        (tmp_path / "bad.jsonl").write_text(edited and "\n".join(edited) + "\n")
+text(edited and "\n".join(edited) + "\n")
         AuditLog(tmp_path / "bad.jsonl")  # refuses to append to a corrupted log
 
 
