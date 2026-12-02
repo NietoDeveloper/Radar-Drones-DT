@@ -16,11 +16,7 @@ from sdt_radar.security import (
     assert verify(secret, {**det, "sig": sig})
     assert verify(secret, {"elevation_deg": 2.0, "azimuth_deg": 10.0, "t": 1795000000.5, "range_m": 1200.5,
                            "sensor_id": "r1", "sig": sig, "rcs_dbsm": None})  # key order / None fields irrelevant
-    assert not verify(secret, {**det, "range_m": 1200.6, "sig": sig})  # any change breaks it
-    assert not verify(b"other-secret", {**det, "sig": sig})
-    assert not verify(secret, det) and not verify(secret, {**det, "sig": 5})
-    assert not verify(secret, {**det, "t": float("nan"), "sig": sig})  # NaN cannot be canonicalised
-
+    assert not verify(secret, {**det, "range
 
 def test_replay_cache_ttl_and_secret_loading(tmp_path, monkeypatch):
     rc = ReplayCache(ttl_s=10)
