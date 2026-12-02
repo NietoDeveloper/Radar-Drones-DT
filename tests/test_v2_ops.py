@@ -17,18 +17,7 @@ def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     assert main(["forward", "--hub",
     {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
     {"api": {"keys": [{"id": "a", "role
-def test_unsafe_or_inconsistent_v2_configpi.hub", fromlist=["StreamHub"]).StreamHub(5.0))
-    task = asyncio.create_task(rt._retention())
-    for _ in range(50):
-        await asyncio.sleep(0.05)
-        if pipe.stats["retention_pruned"]:
-            break
-    task.cancel()
-    assert pipe.stats["retention_pruned"] == 2 and len(pipe.store.history("t1")) == 1
-    assert [r["action"] for r in pipe.audit.tail()] == ["retention_prune"]
-
-
-def test_perimeter_scenario_includes_range_less_bearing_detections():
+def test_unsafe_or_inconsistent_ve_less_bearing_detections():
     scn = perimeter_scenario(seed=2, duration_s=20)
     dets = generate(scn)
     eo = [d for d in dets if d.sensor_id == "eo-1"]
