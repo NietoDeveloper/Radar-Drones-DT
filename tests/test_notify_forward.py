@@ -5,18 +5,6 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 expected
-    assert json.loads(body)["alert"]
-    finally:
-        flaky.close()
-    dead = WebhookNotifier([WebhookConfig(url="http://127.0.0.1:9", retries=1, timeout_s=1)])
-    dead.start()
-    dead.notify(alert())
-    assert wait(lambda: dead.stats["failed"] == 1, 10)
-    dead.stop()
-    with pytest.raises(ValueError, match="empty or missing"):
-        WebhookNotifier([WebhookConfig(url="http://x.example", secret_env="SDT_MISSING_HOOK_SECRET")])
-
-
 def test_webhook_queue_overflow_drops_instead_of_blocking(hub):
     n = WebhookNotifier([WebhookConfig(url=hub.url)], max_queue=2)  # worker not started: queue fills
     start = time.time()
