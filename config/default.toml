@@ -18,10 +18,7 @@ batch_bucket_s = 0.25
 [tracker]
 sigma_accel_h_mps2 = 4.0
 sigma_accel_v_mps2 = 2.5
-max_confirm_speed_mps = 50.0
-max_track_speed_mps = 70.0  # a live track faster than this is dropped (kinematically impossible)
-max_tracks = 2000
-imm_enabled = true          # blend a quiet and a manoeuvre motion model
+max_confirm_speed_mps = 50.0a quiet and a manoeuvre motion model
 imm_sigma_h_mps2 = [1adial velocity when a radar reports it
 doppler_gate_chi2 = 9.0
 angle_gate_chi2 = 13.8      # bearing-only (EO/IR, acoustic, RF DF) gate
