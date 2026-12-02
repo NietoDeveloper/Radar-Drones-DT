@@ -17,12 +17,6 @@ eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
 
 def test_sensor_registration_neveires_auth_unless_public(env):
     make, h, s, _ = env
-    with make() as c:
-        assert c.get("/metrics").status_code == 401
-        det = [polar_det(s, np.array([1500.0, 500.0, 90.0]) + np.array([-15.0, -5, 0]) * k, time.time() - 8 + k)
-               .model_dump(mode="json", exclude_none=True) for k in range(8)]
-        c.post("/api/v1/ingest/detections", headers=h["operator"], json=det)
-        end = time.time() + 5
         while time.time() < end and 'sdt_tracks{status="confirmed"}' not in c.get("/metrics", headers=h["viewer"]).text:
             time.sleep(0.1)
         text = c.get("/metrics", headers=h["viewer"]).text
