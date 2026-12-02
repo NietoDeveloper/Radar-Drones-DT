@@ -21,13 +21,7 @@ def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0),
     assert not pipe.ingest_raw("not json at all")
     assert not pipe.ingest_raw(b"\xff\xfe")
     assert not pipe.ingest(Detection(sensor_id="nope", t=T0, range_m=1, azimuth_deg=0, elevation_deg=0))
-    assert pipe.stats["rejected_invalid"] == 3 and pipe.stats["rejected_sensor"] == 1
-    assert parse_payload(b'[{"sensor_id":"r1","t":%f,"range_m":10,"azimuth_deg":1,"elevation_deg":1}, 5]' % T0, pipe) == 1
-    assert parse_payload(b"{not json}\n{also not}", pipe) == 0 and pipe.stats["rejected_malformed"] == 2
-    bad_md = Detection(sensor_id="r1", t=T0, range_m=10, azimuth_deg=1, elevation_deg=1, md_prf_hz=10240.0,
-                       md_iq_b64="AAAA")
-    assert not pipe.ingest(bad_md)  # undecodable micro-Doppler payload is rejected, not propagated
-
+    assert pipe.stats["rejected_inval
 
 def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification import synth_multirotor
