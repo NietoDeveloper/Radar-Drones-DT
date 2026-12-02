@@ -10,15 +10,6 @@ alt_m = 2600.0
 
 [ingest]
 # sha256 = "<hash printed by keygen>"
-
-[audit]                     # tamper-evident, hash-chained log of security events
-enabled = true
-path = "data/audit.jsonl"
-max_per_min = 30
-m/radar"
-# secret_env = "SDT_WEBHOOK_SECRET"
-# min_level = "warning"
-
 # --- sensors: the position and noise
 scan_period_s = 1.0
 name = "Protected core"
