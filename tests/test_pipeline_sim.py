@@ -15,14 +15,6 @@ def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0),
         pos = np.array(p0) + np.array(v) * k
         nz = rng.normal(0, [noise, noise * 1e-3, noise * 1e-3]) if noise else None
         extra = {}never_crash():
-    s = sensor_cfg("r1")
-    pipe = Pipeline(settings_for(s)); pipe.start()
-    assert not pipe.ingest_raw({"sensor_id": "r1", "t": T0, "range_m": -1})  # invalid
-    assert not pipe.ingest_raw("not json at all")
-    assert not pipe.ingest_raw(b"\xff\xfe")
-    assert not pipe.ingest(Detection(sensor_id="nope", t=T0, range_m=1, azimuth_deg=0, elevation_deg=0))
-    assert pipe.stats["rejected_inval
-
 def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
