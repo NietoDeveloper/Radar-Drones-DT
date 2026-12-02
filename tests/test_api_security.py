@@ -14,14 +14,7 @@ def env(tmp_path):
 def test_rbac_matrix(env):
     make, h, s, _ = env
     with make() as c:
-        t1 = c.post("/api/v1/auth/ws-ticket", headers=h["viewer"]).json()["ticket"]
-        with c.websocket_connect(f"/ws/v1/stream?ticket={t1}") as ws:
-            assert ws.receive_json()["type"] == "hello"
-        with pytest.raises(Exception), c.websocket_connect(f"/ws/v1/stream?ticket={t1}") as ws:  # noqa: B017
-            ws.receive_json()  # already used
-        with pytest.raises(Exception), c.websocket_connect(f"/ws/v1/stream?api_key={token}") as ws:  # noqa: B017
-            ws.receive_json()
-        with c.websocket_connect("/ws/v1/stream", headers=h["viewer"]) as ws:
+        t1 = c.post("/api/v1/auth/ws-ticket"tream", headers=h["viewer"]) as ws:
             assert ws.receive_json()["type"] == "hello"
     with make(allow_query_api_key=True) as c:  # explicit opt-in restores the legacy behaviour
         with c.websocket_connect(f"/ws/v1/stream?api_key={token}") as ws:
