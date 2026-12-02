@@ -9,13 +9,6 @@ lon = -74.0721
 alt_m = 2600.0
 
 [ingest]
-host = "127.0.0.1"          # bind loopback unless a reverse proxy / firewall protects the ports
-udp_enabled = true          # false on a hub that only takes HTTPS from edge nodes
-tcp_enabled = true
-udp_port = 9100             # JSON asurements this long (data time) to restore ordering
-batch_bucket_s = 0.25
-
-[tracker]
 sigma_accel_h_mps2 = 4.0
 sigma_accel_v_mps2 = 2.5
 [alerts]
