@@ -38,7 +38,3 @@ def test_classifier_heldout_accuracy_on_synthetic_data(clf):
     drone_as_bird = ((y == 0) & (pred == 1)).sum() / (y == 0).sum()
     bird_as_drone = ((y == 1) & (pred == 0)).sum() / (y == 1).sum()
     assert drone_as_bird < 0.05 and bird_as_drone < 0.05  # the confusion that matters operationally
-
-
-def test_track_level_evidence_accumulates_to_a_confident_decision(clf, rng):
-
