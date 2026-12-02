@@ -46,4 +46,4 @@ def test_track_level_evidence_accumulates_to_a_confident_decision(clf, rng):
     for _ in range(6):
         post.update(clf.predict_proba(synth_bird(rng, 1024, 10_240.0, snr_db=10), 10_240.0), 0.92)
     cls, conf = post.decide(0.7)
-    assert cls == TargetClass.bird and conf > 0.
+    assert cls == TargetClass.bird and con
