@@ -15,15 +15,7 @@ eaders=h["admin"], json=sensor_cfg("r9", east=10).model_dump(mode="json"))
         rows = c.get("/api/v1/audit", 
 
 
-def test_sensor_registration_never_leaks_secrets_and_fails_closed(env, monkeypatch):
-    make, h, _, _ = env
-    monkeypatch.setenv("SDT_R7_SECRET", "z" * 32)
-    with make() as c:
-        body = sensor_cfg("r7", east=20, hmac_secret_env="SDT_R7_SECRET").model_dump(mode="json")
-        r = c.post("/api/v1/sensors", headers=h["admin"], json=body)
-        assert r.status_code == 201 and "hmac_secret_env" not in r.json()
-        listed = {x["id"]: x for x in c.get("/api/v1/sensors", headers=h["viewer"]).json()}
-        assert listed["r7"]["signed"] is True and listed["r1"]["signed"] is False
+def test_sensor_registration_neved"] is True and listed["r1"]["signed"] is False
         assert "hmac_secret_env" not in listed["r7"] and "z" * 32 not in str(listed)
         missing = sensor_cfg("r8", east=30, hmac_secret_env="SDT_DOES_NOT_EXIST").model_dump(mode="json")
         assert c.post("/api/v1/sensors", headers=h["admin"], json=missing).status_code == 422
