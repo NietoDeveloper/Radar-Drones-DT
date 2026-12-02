@@ -16,12 +16,6 @@ udp_port = 9100             # JSON asurements this long (data time) to restore o
 batch_bucket_s = 0.25
 
 [tracker]
-gate_chi2 = 21.1            # Mahalnobis^2 association gate (3 dof, 99.99 %)
-confirm_hits = 5
-confirm_window_s = 12
-tentative_timeout_s = 4.0
-coast_after_s = 2.0
-max_coast_s = 8.0
 sigma_accel_h_mps2 = 4.0
 sigma_accel_v_mps2 = 2.5
 max_confirm_speed_mps = 50.0
