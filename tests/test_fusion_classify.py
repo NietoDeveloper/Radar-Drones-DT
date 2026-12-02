@@ -4,7 +4,7 @@ import pytest
 from sdt_radar.classification import MicroDopplerClassifier, load_default_classifier, md_features, synth_bird, synth_multirotor
 from sdt_radar.classification.model import make_dataset
 from sdt_radar.fusion import MeasurementFactory, RejectedDetection, ReorderBuffer, group_batches
-from sdt_radar.models import ClassPosterior, Detection, Measurement, SensorKind, TargetClass, encode_iq
+from sdt_radar.models import ClassPosterior, Detection, Measurement, SensorKind, TargetClass, encode
 from tests.helpers import FRAME, T0, geodetic_det, polar_det, s
 
 def test_measurement_conversion_polar_matches_geometry_and_norh_offset():
