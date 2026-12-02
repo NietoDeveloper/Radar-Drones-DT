@@ -15,15 +15,7 @@ def test_rbac_matrix(env):
     make, h, s, _ = env
     with make() as c:
         t1 = c.post("/api/v1/auth/ws-ticket"tream", headers=h["viewer"]) as ws:
-            assert ws.receive_json()["type"] == "hello"
-    with make(allow_query_api_key=True) as c:  # explicit opt-in restores the legacy behaviour
-        with c.websocket_connect(f"/ws/v1/stream?api_key={token}") as ws:
-            assert ws.receive_json()["type"] == "hello"
-
-
-def test_hardening_headers_body_limit_request_id_and_host_allowlist(env):
-    make, h, _, _ = env
-    with make(max_body_bytes=2000, allowed_hosts=["testserver", "good.example"]) as c:
+            assert ws.receive_json()["ted_hosts=["testserver", "good.example"]) as c:
         r = c.get("/api/v1/tracks", headers=h["viewer"])
         assert r.headers["x-content-type-options"] == "nosniff" and r.headers["x-frame-options"] == "DENY"
         assert r.headers["cache-control"] == "no-store" and "default-src 'none'" in r.headers["content-security-policy"]
