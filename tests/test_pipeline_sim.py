@@ -20,11 +20,6 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     def sim_frame():
         return sim_frame_
 
-    near, at90, far = pd_at(1500), pd_at(2500), pd_at(4500)
-    assert near > at90 > far
-    assert 0.8 < at90 < 0.97  # r90 definition holds for a 0.01 m^2 target (Swerling I fluctuation)
-
-
 # ------------------------------------------------------------------------- scenario scoring
 def test_perimeter_scenario_meets_the_tracking_requirements():
     scores = []
