@@ -21,11 +21,7 @@ def test_rbac_matrix(env):
     with make() as c:
         det = [polar_det(s, np.
         rank = {"viewer": 1, "operator": 2, "admin": 3}
-        for method, path, body, need in cases:
-            assert getattr(c, method)(path, **({"json": body} if body is not None else {})).status_code == 401, path
-            for role in ("viewer", "operator", "admin"):
-                r = getattr(c, method)(path, headers=h[role], **({"json": body} if body is not None else {}))
-                if rank[role] >= rank[need]:
+        for method, path, bodyank[need]:
                     assert r.status_code in (200, 201, 204, 404), (method, path, role, r.status_code, r.text)  # 404 = authorised, zone already deleted
                 else:
                     assert r.status_code == 403, (method, path, role)
