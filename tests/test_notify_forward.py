@@ -20,18 +20,6 @@ def hub():
 def wait(cond, timeout=5.0):
     end = time.time() + timeout
     while time.time() < end:
-        if cond():
-            return True
-        time.sleep(0.02)
-    return False
-
-
-def alert(level=AlertLevel.critical, state="open"):
-    return AlertOut(alert_id="a1", type=AlertType.zone_intrusion, level=level, state=state, track_id="t1", zone_id="z",
-                    zone_name="Z", opened_at=1, updated_at=1, closed_at=None, risk=0.9, target_class=TargetClass.drone,
-                    message="m", lat=1, lon=1, alt_m=1)
-
-
 def test_webhook_is_signed_filtered_by_level_and_never_blocks(hub, monkeypatch):
     monkeypatch.setenv("SDT_HOOK_SECRET", "hook-secret")
     n = WebhookNotifier([WebhookConfig(url=hub.url + "/hook", secret_env="SDT_HOOK_SECRET", min_level=AlertLevel.warning)])
