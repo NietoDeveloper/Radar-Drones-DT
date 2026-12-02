@@ -10,13 +10,6 @@ alt_m = 2600.0
 
 [ingest]
 sigma_accel_h_mps2 = 4.0
-sigma_accel_v_mps2 = 2.5
-[alerts]
-lookahead_s = 30.0
-clear_after_s = 5.0
-suppress_class_above = 0.9  # bird/clutter tracks classified this confidently raise no alerts
-
-[storage]
 kind = "sqlite"             # or "memory"
 path = "data/radar.db"
 point_interval_s = 1.0      # one stored trajectory point per track per second
