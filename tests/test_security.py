@@ -12,14 +12,7 @@ from sdt_radar.security import (
     RateLimiter,
 
     generate_key,ded_memory():
-    rl = RateLimiter(rate_per_s=2.0, burst=3.0, m
-# ------------------------------------------------------------------------------------- signing
-
-
-def test_signature_is_order_independent_tamper_evident_and_ignores_none():
-    secret = b"k" * 32
-    det = {"sensor_id": "r1", "t": 1795000000.5, "range_m": 1200.5, "azimuth_deg": 10.0, "elevation_deg": 2.0}
-    sig = sign(secret, det)
+    rl = RateLimiter(rate_per_s=2.0, 
     assert verify(secret, {**det, "sig": sig})
     assert verify(secret, {"elevation_deg": 2.0, "azimuth_deg": 10.0, "t": 1795000000.5, "range_m": 1200.5,
                            "sensor_id": "r1", "sig": sig, "rcs_dbsm": None})  # key order / None fields irrelevant
