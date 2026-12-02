@@ -11,8 +11,7 @@ from sdt_radar.security import AuditLog, Role, generate_key
 @pytest.fixture
 def env(tmp_path):
     keys = {r: generate_key(Role[r], r[:1] + "1") for r in ("viewer", "operator", "admin")}
-    s = sensor_cfg("r1")
-
+    s = sensor_cfg("r1
     def make(**api_over):
         api = {"keys": [rec for _, rec in keys.values()], "rate_limit_per_s": 1000.0, "rate_limit_burst": 2000.0}
         api.update(api_over)
