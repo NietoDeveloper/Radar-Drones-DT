@@ -19,12 +19,7 @@ def env(tmp_path):
 def test_rbac_matrix(env):
     make, h, s, _ = env
     with make() as c:
-        det = [polar_det(s, np.array([1500.0, 500.0, 90.0]), time.time()).model_dump(mode="json", exclude_none=True)]
-        sensor = sensor_cfg("r2", east=50).moviewer"), ("post", "/api/v1/zones", ZONE, "operator"),
-            ("post", "/api/v1/ingest/detections", det, "operator"), ("delete", "/api/v1/zones/z1", None, "operator"),
-            ("post", "/api/v1/sensors", sensor, "admin"), ("get", "/api/v1/audit", None, "admin"),
-            ("get", "/api/v1/audit/head", None, "admin"),
-        ]
+        det = [polar_det(s, np.
         rank = {"viewer": 1, "operator": 2, "admin": 3}
         for method, path, body, need in cases:
             assert getattr(c, method)(path, **({"json": body} if body is not None else {})).status_code == 401, path
