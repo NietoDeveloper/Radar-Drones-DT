@@ -16,9 +16,7 @@ from sdt_radngs_for
 def test_keygen_prints_a_working_token_and_only_the_hash_for_config(capsys):
     assert main(["keygen", "--role", "operator", "--id", "edge-7"]) == 0
     out = capsys.readouterr().out
-    token = next(line.strip() for line in out.splitlines() if line.strip().startswith("sdtr_edge-7_"))
-    sha = next(line.split('"')[1] for line in out.splitlines() if line.startswith("sha256"))
-    assert 'role = "operator"' in out and 'id = "edge-7"' in out and token not in out.split("[[api.keys]]")[1]
+    token = next(line.strip() for lin 'id = "edge-7"' in out and token not in out.split("[[api.keys]]")[1]
     store = ApiKeyStore([("edge-7", Role.operator, sha)])
     assert store.verify(token).role == Role.operator
     cfg = Settings.model_validate({"api": {"keys": [{"id": "edge-7", "role": "operator", "sha256": sha}]}})
