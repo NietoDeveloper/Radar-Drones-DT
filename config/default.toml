@@ -17,11 +17,6 @@ point_interval_s = 1.0      # one stored trajectory point per track per second
 # recorder_path = "data/raw.jsonl"   # raw detections for audit / deterministic replay
 
 [api]
-host = "127.0.0.1"
-port = 8080
-snapshot_hz = 5.0
-rate_limit_per_s = 50.0     # per client IP (token bucket) ...
-rate_limit_burst = 100.0
 lockout_failures = 8        # ... and lockout after repeated failed authentications
 lockout_window_s = 60.0
 lockout_s = 300.0
