@@ -8,13 +8,6 @@ from sdt_radar.models import Detection, TargetClass, TrackStatus, encode_iq
 from sdt_radar.pipeline import Pipeline
 from sdt_radar.radar import RADAR_CATALOG, radar_range_m, range_resolution_m, snr_db_at_range, velocity_resolution_mps
 
-
-def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0), md=None, noise=0.0):
-    rng = np.random.default_rng(0)
-    for k in range(n):
-        pos = np.array(p0) + np.array(v) * k
-        nz = rng.normal(0, [noise, noise * 1e-3, noise * 1e-3]) if noise else None
-        extra = {}never_crash():
 def test_classification_attaches_and_decides_from_micro_doppler():
     from sdt_radar.classification imss.drone and t.class_confidence > 0.9
     assert pipe.stats["classified"] == 10
