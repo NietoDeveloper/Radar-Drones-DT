@@ -10,14 +10,7 @@ def test_budget_catalog_and_version(capsys):
     assert main(["budget", "--power-w", "10", "--gain-dbi", "30", "--bandwidth-mhz", "10"]) == 0
     out = capsys.readouterr().out
     assert "max detection range" in out))), "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
-    score = json.loads(capsys.readouterr().out)
-    assert score["score"]["detection_rate"] > 0.9
-
-def test_config_loading_validation_and_env_override(tmp_path, monkeypatch):
-    p = tmp_path / "c.toml"
-    p.write_text('[site]\nlat = 10.0\nlon = -70.0\n[tracker]\nconfirm_hits = 5\n[[sensors]]\nid = "a"\nkind = "radar_fmcw"\nlat = 10.0\nlon = -70.0\n')
-    monkeypatch.setenv("SDT_RADAR_API_KEY", "from-env")
-    s = load_settings(p)
+    score = json.loads(capsys.readou
     assert s.tracker.confirm_hits == 5 and s.sensors[0].id == "a" and s.api.api_key == "from-env"
     with pytest.raises(Exception):  # noqa: B017
         Settings.model_validate({"tracker": {"coast_after_s": 5, "max_coast_s": 2}})  # inconsistent
