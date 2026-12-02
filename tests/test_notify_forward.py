@@ -9,14 +9,6 @@ import pytest
 class Hub:
     """A tiny HTTP server that records requests; ``fail_first`` makes the first N requests return 500."""
 
-    def __init__(self, fail_first=0, reply=None):
-        self.requests, self.fail_first, self.reply = [], fail_first, reply or {}
-        outer = self
-
-        class H(BaseHTTPRequestHandler):
-            def do_POST(self):              "rejec
-            def log_message(self, *a):
-                pass
 
 @pytest.fixture
 def hub():
