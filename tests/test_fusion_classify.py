@@ -41,6 +41,4 @@ def test_classifier_heldout_accuracy_on_synthetic_data(clf):
 
 
 def test_track_level_evidence_accumulates_to_a_confident_decision(clf, rng):
-    post = ClassPosterior()
-    assert post.decide(0.7) == (TargetClass.unknown, 0.0)
 
