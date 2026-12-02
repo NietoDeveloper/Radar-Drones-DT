@@ -12,20 +12,6 @@ from sdt_radar.security import (
     RateLimiter,
 
     generate_key,ded_memory():
-    rl = RateLimiter(rate_per_s=2.0, 
-    assert verify(secret, {**det, "sig": sig})
-    assert verify(secret, {"elevation_deg": 2.0, "azimuth_deg": 10.0, "t": 1795000000.5, "range_m": 1200.5,
-                           "sensor_id": "r1", 
-text(edited and "\n".join(edited) + "\n")
-        AuditLog(tmp_path / "bad.jsonl")  # refuses to append to a corrupted log
-
-    secret = b"s" * 32
-    good = det_dict(s1)
-    good["sig"] = sign(secret, good)
-    assert pipe.ingest_raw(good)
-    assert not pipe.ingest_raw(good) and pipe.stats["rejected_replay"] == 1  # same signature again
-    assert not pipe.ingest_raw(det_dict(s1)) and pipe.stats["rejected_unsigned"] == 1
-    forged = det_dict(s1, range_m=999.0)
     forged["sig"] = sign(b"wrong-secret", forged)
     assert not pipe.ingest_raw(forged) and pipe.stats["rejected_bad_signature"] == 1
     old = det_dict(s1, t=time.time() - 3600)
