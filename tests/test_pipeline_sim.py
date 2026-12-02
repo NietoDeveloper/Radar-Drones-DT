@@ -17,14 +17,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     assert pipe.stats["classifier_rejected"] == 1  # too short to classify: counted, track unaffected
 
     pipe.step(T0 + 9 + 3.0)
-    assert pipe.snapshot(T0 + 12)[0].status == TrackStatus.coasting
-    pipe.step(T0 + 9 + 30.0)
-    assert pipe.snapshot(T0 + 4
-def test_recorder_and_replay_are_deterministic(tmp_path):
-    scn = perimeter_scenario(seed=4, duration_s=40, n_drones=3, n_birds=4)
-    dets = generate(scn)
-    path = tmp_path / "raw.jsonl"
-    rec = JsonlRecorder(path)
+    assert pipe.snapshot(T0 + 12)[0].status 
     for d in dets:
         rec.write(d)
     rec.close()
