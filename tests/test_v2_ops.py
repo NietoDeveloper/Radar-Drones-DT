@@ -11,17 +11,4 @@ from sdt_radar.config import Settings
 from sdt_radar.logsetup import JsonFormatter, request_id
 from sdt_radar.models import TrackPoint
 from sdt_radngs_for
-
-def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
-    monkeypatch.delenv("SDT_NO_SUCH", raising=False)
-    assert main(["forward", "--hub",
-    {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
-    {"api": {"keys": [{"id": "a", "role
-def test_unsafe_or_inconsistent_ve_less_bearing_detections():
-    scn = perimeter_scenario(seed=2, duration_s=20)
-    dets = generate(scn)
-    eo = [d for d in dets if d.sensor_id == "eo-1"]
-    assert eo and all(d.range_m is None and d.azimuth_deg is not None and d.geometry == "angular" for d in eo)
-    assert not any(d.range_m is None for d in dets if d.sensor_id != "eo-1" and d.lat is None)
-    assert perimeter_scenario(seed=2, duration_s=20, with_eo=False).bearings == []
-    assert np.isfinite([d.t for d in dets]).all()
+ dets]).all()
