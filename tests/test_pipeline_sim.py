@@ -6,15 +6,7 @@ import pytest
 from sdt_radar.ingest import JsonlRecorder, parse_payload, read_jsonl, replay
 from sdt_radar.models import Detection, TargetClass, TrackStatus, encode_iq
 from sdt_radar.pipeline import Pipeline
-from sdt_radar.radar import RADAR_CATALOG, radar_range_m, range_resolution_m, snr_db_at_range, velocity_resolution_mps
-
-def test_classification_attaches_ansim_frame_  # noqa: N811
-    def sim_frame():
-        return sim_frame_
-
-# ------------------------------------------------------------------------- scenario scoring
-def test_perimeter_scenario_meets_the_tracking_on" and a.target_class == TargetClass.drone for a in alerts)
-        assert not any(a.target_class == TargetClass.bird and a.state == "open" for a in alerts if a.level.value == "critical" and a.risk > 0.5)
+from sdt_radar.radar import RADAR_rgetClass.bird and a.state == "open" for a in alerts if a.level.value == "critical" and a.risk > 0.5)
     for sc in scores:
         assert sc.detection_rate >= 0.97
         assert sc.false_track_ids <= 3
