@@ -33,4 +33,4 @@ def test_drone_and_bird_signatures_differ_in_the_expected_direction(rng):
 
 def test_classifier_heldout_accuracy_on_synthetic_data(clf):
     x, y = make_dataset(120, seed=424242)
-    pred = clf.predict_proba_features(x).argmax(a
+    pred = clf.predict_proba_features(x).ar
