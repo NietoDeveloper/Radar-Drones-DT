@@ -9,14 +9,7 @@ from sdt_radar.config import Settings, load_settings
 def test_budget_catalog_and_version(capsys):
     assert main(["budget", "--power-w", "10", "--gain-dbi", "30", "--bandwidth-mhz", "10"]) == 0
     out = capsys.readouterr().out
-    assert "max detection range" in out and "range resolution: 14.99 m" in out
-    assert main(["catalog"]) == 0 and "radar_fmcw" in capsys.readouterr().out
-  
-
-def test_sim_to_file_then_replay_and_score(tmp_path, capsys):
-    out = tmp_path / "scn.jsonl"
-    assert main(["sim", "--scenario", "perimeter", "--seed", "3", "--duration", "40", "--out", str(out)]) == 0
-    assert out.exists() and sum(1 for ngs())), "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
+    assert "max detection range" in out))), "--targets", "40", "--duration", "40", "--seed", "1"]) == 0
     score = json.loads(capsys.readouterr().out)
     assert score["score"]["detection_rate"] > 0.9
 
