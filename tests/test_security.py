@@ -13,14 +13,7 @@ from sdt_radar.security import (
 
     generate_key,ded_memory():
     rl = RateLimiter(rate_per_s=2.0, burst=3.0, max_keys=5)
-    assert [rl.allow("a", 0.0)[0] for _ in range(4)] == [True, True, True, False]
-    ok, retry = rl.allow("a", 0.0)
-    assert not ok and retry == pytest.approx(0.5)
-    assert rl.allow("a", 1.0)[0] s_and_reset_on_success():
-    lk = AuthLockout(max_failures=3, window_s=10, lock_s=60)
-    assert not lk.failure("1.2.3.4", 0) and not lk.failure("1.2.3.4", 1)
-    lk.success("1.2.3.4")
-    assert not lk.failure("1.2.3.4", 2) and not lk.failure("1.2.3.4", 3)
+    assert [rl.allow("a", 0.0)[0] for _ in  lk.failure("1.2.3.4", 3)
     assert lk.failure("1.2.3.4", 4) and lk.locked("1.2.3.4", 5) == pytest.approx(59)
     assert lk.locked("5.6.7.8", 5) == 0 and lk.locked("1.2.3.4", 100) == 0  # per client; expires
     lk2 = AuthLockout(max_failures=3, window_s=10, lock_s=60)
