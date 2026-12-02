@@ -17,17 +17,7 @@ def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     assert main(["forward", "--hub",
     {"api": {"keys": [{"id": "a", "role": "viewer", "sha256": "0" * 64}, {"id": "a", "role": "admin", "sha256": "1" * 64}]}},
     {"api": {"keys": [{"id": "a", "role
-def test_unsafe_or_inconsistent_v2_configuration_is_rejected(bad):
-    with pytest.raises(Exc
-    pipe.start()
-    now = time.time()
-
-    def pt(t):
-        return TrackPoint(t=t, lat=1, lon=1, alt_m=1, vel_e_mps=0, vel_n_mps=0, vel_u_mps=0, speed_mps=0, heading_deg=0,
-                          position_sigma_m=1, confidence=1, sensors=[])
-
-    pipe.store.write_points("t1", [pt(now - 3 * 86400), pt(now - 2 * 86400), pt(now - 60)])
-    rt = Runtime(pipe, s, hub=__import__("sdt_radar.api.hub", fromlist=["StreamHub"]).StreamHub(5.0))
+def test_unsafe_or_inconsistent_v2_configpi.hub", fromlist=["StreamHub"]).StreamHub(5.0))
     task = asyncio.create_task(rt._retention())
     for _ in range(50):
         await asyncio.sleep(0.05)
