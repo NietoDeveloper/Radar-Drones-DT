@@ -8,15 +8,7 @@ from sdt_radar.models import Detection, TargetClass, TrackStatus, encode_iq
 from sdt_radar.pipeline import Pipeline
 from sdt_radar.radar import RADAR_CATALOG, radar_range_m, range_resolution_m, snr_db_at_range, velocity_resolution_mps
 
-def test_classification_attaches_and_decides_from_micro_doppler():
-    from sdt_radar.classification imss.drone and t.class_confidence > 0.9
-    assert pipe.stats["classified"] == 10
-    short = Detection(sensor_id=
-        pos = np.array([[0.0, r, 100.0]] * 2)
-        tg = Target("t", "drone", -20.0, Trajectory(np.array([0.0, 1e4]), pos, np.zeros((2, 3))))
-        return np.mean([bool(model.scan(0.0, T0, [tg], sim_frame(), rng)) for _ in range(400)])
-
-    from tests.helpers import FRAME as sim_frame_  # noqa: N811
+def test_classification_attaches_ansim_frame_  # noqa: N811
     def sim_frame():
         return sim_frame_
 
