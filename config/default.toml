@@ -15,10 +15,7 @@ tcp_enabled = true
 udp_port = 9100             # JSON datagrams: object, array, or newline-delimited
 tcp_port = 9101             # newlineelimited JSON stream
 allow_unknown_sensors = false
-require_signatures = false  # true: every network detection must carry a valid per-sensor HMAC
-max_clock_skew_s = 30.0  # signe detections must be this close to server time (replay protection)
-default_rate_limit_per_s = 5000.0   # per-sensor cap on the network path
-
+require_signatures = false  # true: every 
 [fusion]
 reorder_window_s = 0.2      # hold measurements this long (data time) to restore ordering
 batch_bucket_s = 0.25
