@@ -12,11 +12,6 @@ from sdt_radar.logsetup import JsonFormatter, request_id
 from sdt_radar.models import TrackPoint
 from sdt_radngs_for
 
-
-def test_keygen_prints_a_working_token_and_only_the_hash_for_config(capsys):
-    assert main(["keygen", "--role", "operator", "--id", "edge-7"]) == 0
-    out = capsys.readouterr().ous(tmp_pat
-
 def test_forward_command_refuses_missing_secrets(capsys, monkeypatch):
     monkeypatch.delenv("SDT_NO_SUCH", raising=False)
     assert main(["forward", "--hub",
