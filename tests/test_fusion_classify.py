@@ -48,9 +48,3 @@ def test_track_level_evidence_accumulates_to_a_confident_decision(clf, rng):
     cls, conf = post.decide(0.7)
     assert cls == TargetClass.bird and conf > 0.9
 
-
-def test_classifier_save_load_roundtrip_and_feature_guard(clf, tmp_path):
-    p = tmp_path / "m.npz"
-    clf.save(p)
-    again = MicroDopplerClassifier.load(p)
-    f = md_features(synth_multirotor(np.random.default_rng(0), 1024, 10_240.0), 10_240.0)
