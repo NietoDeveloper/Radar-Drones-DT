@@ -19,14 +19,7 @@ from sdt_radar.security import (
 
 def test_audit_chain_detects_edit_delete_reorder_and_survives_restart(tmp_path):
     path = tmp_path / "audit.jsonl"
-    log = AuditLog(path)
-    for i in range(5):
-        log.append("zone_create", actor="k1", role="operator", ip="10.0.0.1", detail={"zone": i}, ts=1000.0 + i)
-    assert AuditLog.verify(path).ok and AuditLog.verify(path).records == 5
-    head = log.head()
-    assert AuditLog(path).head() == head  # a restarted process continues the same chain
-    AuditLog(path).append("zone_delete", ts=2000.0)
-    lines = path.read_text().splitlines()
+    log = AuditLog(path)es()
     assert AuditLog.verify(path).records == 6
 
     def tampered(new_lines):
