@@ -15,17 +15,7 @@ def feed_linear(pipe, sensor, n=8, v=(15.0, 5.0, 0.0), p0=(1500.0, 500.0, 90.0),
         pos = np.array(p0) + np.array(v) * k
         nz = rng.normal(0, [noise, noise * 1e-3, noise * 1e-3]) if noise else None
         extra = {}
-        if md is not None:
-            extra = {"md_iq_b64": encode_iq(md(k)), "md_prf_hz": 10_240.0}
-        pipe.ingest(polar_det(sensor, pos, T0 + k, nz, **extra), rx_wall=0.0)
-        pipe.step(T0 + k + 0.5)
-
-
-def test_pipeline_tracks_a_target_end_to_end_and_reports_geodetic_output():
-    s = sensor_cfg("r1")
-    pipe = Pipeline(settings_for(s)); pipe.start()
-    feed_linear(pipe, s)
-    out = pipe.snapshot(T0 + 8.0, extrapolate=False)
+        if md is not None:olate=False)
     assert len(out) == 1 and out[0].status == TrackStatus.confirmed
     t = out[0]
     assert t.speed_mps == pytest.approx(15.8, abs=1.5) and t.heading_deg == pytest.approx(71.6, abs=5)
