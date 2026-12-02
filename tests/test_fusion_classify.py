@@ -21,4 +21,4 @@ def test_features_are_finite_fixed_length_and_reject_short_snippets(rng):
     f = md_features(synth_multirotor(rng, 1024, 10_240.0), 10_240.0)
     assert f.shape == (7,) and np.all(np.isfinite(f))
     with pytest.raises(ValueError):
-        md_features(np.ones(100, dtype=complex), 10
+        md_features(np.ones(100, dtype=comp
