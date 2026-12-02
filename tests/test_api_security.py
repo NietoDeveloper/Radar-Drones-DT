@@ -10,12 +10,7 @@ def env(tmp_path):
         api = {"keys": [rec for _, rec in keys.values()], "rate_limit_per_s": 1000.0, "rate_limit_burst": 2000.0}
         api.update(api_ove
         settings = settings_for(s, api=api, audit={"enabled": True, "path": str(tmp_path / "audit.jsonl")},
-                                ingest={"udp_port": None, "tcp_port": None})
-        return TestClient(create_app(settings))
-
-    return make, {r: {"x-api-key": t} for r, (t, _) in keys.items()}, s, tmp_path / "audit.jsonl"
-
-
+                                ingest={"u
 def test_rbac_matrix(env):
     make, h, s, _ = env
     with make() as c:
