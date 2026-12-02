@@ -13,16 +13,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     assert pipe.stats["classified"] == 10
     short = Detection(sensor_id="r1", ttart()
         replay(read_jsonl(path), p)
-        return sorted((round(t.east_m, 3), round(t.north_m, 3), t.status.value) for t in p.snapshot(dets[-1].t + 0.0, extrapolate=False, include_tentative=True))
-
-    a, b = final_state(), final_state()
-    assert a == b and len(a) > 0  # same input -> bit-identical output
-
-
-def test_pipeline_recorder_setting_logs_what_it_accepts(tmp_path):
-    s = sensor_cfg("r1")
-    path = tmp_path / "audit.jsonl"
-    pipe = Pipeline(settings_for(s, storage={"kind": "memory", "recorder_path": str(path)})); pipe.start()
+        return sorted((round(t.east_m, 3)nd": "memory", "recorder_path": str(path)})); pipe.start()
     pipe.ingest(polar_det(s, np.array([1000.0, 0, 50]), T0)); pipe.ingest_raw({"sensor_id": "r1", "t": 5})
     pipe.close()
     lines = [json.loads(x) for x in open(path)]
