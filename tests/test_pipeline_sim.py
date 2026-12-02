@@ -13,18 +13,7 @@ def test_classification_attaches_and_decides_from_micro_doppler():
     assert pipe.stats["classified"] == 10
     short = Detection(sensor_id="r1", ttart()
         replay(read_jsonl(path), p)
-        return sorted((round(t.east_m, 3)nd": "memory", "recorder_path": str(path)})); pipe.start()
-    pipe.ingest(polar_det(s, np.array([1000.0, 0, 50]), T0)); pipe.ingest_raw({"sensor_id": "r1", "t": 5})
-    pipe.close()
-    lines = [json.loads(x) for x in open(path)]
-    assert len(lines) == 1 and lines[0]["sensor_id"] == "r1"
-
-
-# ---------------------------------------------------------------- radar equation + simulator
-def test_radar_equation_scaling_laws():
-    base = dict(peak_power_w=10, gain_dbi=30, freq_hz=10e9, rcs_m2=0.01, min_snr_db=13, bandwidth_hz=10e6)
-    r = radar_range_m(**base)
-    assert radar_range_m(**{**base, "peak_power_w": 160}) == pytest.approx(2 * r, rel=1e-6)  # R ~ P^(1/4)
+        return sorted((round(t.east60}) == pytest.approx(2 * r, rel=1e-6)  # R ~ P^(1/4)
     assert radar_range_m(**{**base, "rcs_m2": 0.16}) == pytest.approx(2 * r, rel=1e-6)
     assert snr_db_at_range(r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0, abs=1e-6)
     assert snr_db_at_range(2 * r, 10, 30, 10e9, 0.01, 10e6) == pytest.approx(13.0 - 12.04, abs=0.01)  # -40 dB/decade
