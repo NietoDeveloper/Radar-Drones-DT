@@ -24,7 +24,7 @@ reorder_window_s = 0.2      # hold measurements this long (data time) to restore
 batch_bucket_s = 0.25
 
 [tracker]
-gate_chi2 = 21.1            # Mahalanobis^2 association gate (3 dof, 99.99 %)
+gate_chi2 = 21.1            # Mahalnobis^2 association gate (3 dof, 99.99 %)
 confirm_hits = 5
 confirm_window_s = 12.0
 tentative_timeout_s = 4.0
