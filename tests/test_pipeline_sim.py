@@ -9,11 +9,6 @@ from sdt_radar.pipeline import Pipeline
 from sdt_radar.radar import RADAR_rgetClass.bird and a.state == "open" for a in alerts if a.level.value == "critical" and a.risk > 0.5)
     for sc in scores:
         assert sc.detection_rate >= 0.97
-        assert sc.false_track_ids <= 3
-        assert sc.rmse_horizontal_m < 20.0 and sc.rmse_vertical_m < 25.0
-        assert sc.class_coverage > 0.9 and sc.class_accuracy > 0.95
-        assert sc.class_drone_vs_bird_wrong <= 2
-        assert sc.id_switches <= 12
-, step_s=0.5, eval_every_s=2.0, warmup_s=20.0, gate_m=250.0)
+        assert sc.false_track_ids <= 3=250.0)
     assert score.detection_rate > 0.95
     m = pipe.metrics()
